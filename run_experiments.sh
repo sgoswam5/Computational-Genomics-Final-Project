@@ -46,7 +46,7 @@ python -u benchmark.py \
     --limit 1 \
     --trials 1 \
     --timeout 300 \
-    --output results/preliminary.csv
+    --output results/preliminary_temp.csv
 
 #check that the preliminary experiments were successful
 python - <<'PY'

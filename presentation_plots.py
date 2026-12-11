@@ -1,5 +1,5 @@
-#Data Visualization
-#Mock theoretical data --> .png / .pdf
+#plot metrics for the presentation
+#save plots of measured or estimated metrics
 
 import os
 
@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-# Set a clean, academic style for the presentation slides
+#set a clean, academic style for the presentation slides
 sns.set_theme(style="whitegrid", context="talk")
 
 def load_or_simulate_metrics(csv_path="data/metrics_output.csv"):
@@ -19,7 +19,7 @@ def load_or_simulate_metrics(csv_path="data/metrics_output.csv"):
     if os.path.exists(csv_path):
         df = pd.read_csv(csv_path)
     else:
-        # Fallback dummy data so you can generate slides tonight
+        #use example values if the metrics CSV is missing
         print("Metrics CSV not found. Generating combined synthetic & expected data...")
         data = [
             {"Dataset": "Uniform Random (1Mb)", "Class": "Control", "Mean_LCP": 14, "Max_LCP": 25, "BWT_Runs": 750000},
@@ -42,7 +42,7 @@ def plot_lcp_signatures(df, output_dir):
         s=200, palette="Set1", edgecolor="black", linewidth=1.5
     )
     
-    # Log scale is critical because LCP ranges from ~10 bp to 1,000,000 bp
+    #use a log scale because LCP values span several orders of magnitude
     ax.set_xscale("log")
     ax.set_yscale("log")
     
@@ -50,7 +50,7 @@ def plot_lcp_signatures(df, output_dir):
     plt.xlabel("Mean LCP (Log Scale)")
     plt.ylabel("Maximum LCP (Log Scale)")
     
-    # Move legend outside the plot for cleaner presentation
+    #move legend outside the plot for cleaner presentation
     plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, "plot_1_lcp_signatures.png"), dpi=300)
@@ -60,14 +60,14 @@ def plot_expected_scaling(output_dir):
     """Plot 2: Theoretical Time Scaling for the algorithms based on 1, 2, 4 Mb targets"""
     sizes_mb = np.array([1, 2, 4])
     
-    # Mock mathematical scaling based on your hypotheses
-    # SA-IS: Strictly linear O(N)
+    #estimate runtime at each input size
+    #use a linear estimate for SA-IS
     time_sais = sizes_mb * 1.5 
     
-    # Prefix Doubling: O(N * log(Max_LCP)). Assuming a highly repetitive sequence (large penalty)
+    #use a fixed max LCP to set the multiplier for prefix doubling
     time_pd = sizes_mb * (1.2 * np.log2(50000) / 10) 
     
-    # Naive: O(N * Mean_LCP). Exponential blow-up on repeats.
+    #use a quadratic estimate for the naive algorithm
     time_naive = (sizes_mb ** 2) * 2 
 
     df_scaling = pd.DataFrame({
@@ -90,8 +90,8 @@ def plot_expected_scaling(output_dir):
 
 def plot_expected_memory(output_dir):
     """Plot 3: Theoretical Peak Memory (RSS) Footprint"""
-    # Expected memory multipliers relative to input size N (bytes)
-    # Naive: ~5N, Prefix Doubling: ~9N, SA-IS: ~15N to 20N (due to deep recursion arrays)
+    #estimate memory use relative to the input size in bytes
+    #use multipliers of 5 for naive, 9 for prefix doubling and 18 for SA-IS
     algorithms = ["Naive Sort", "Prefix Doubling", "SA-IS"]
     memory_multiplier = [5, 9, 18]
     

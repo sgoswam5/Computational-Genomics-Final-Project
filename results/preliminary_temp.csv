@@ -1,0 +1,5 @@
+Dataset,Class,Length,Length_Mb,Seed,Repeat_Fraction,GC_Content,Algorithm,Runtime,Peak_Memory_MB,Memory_Before_MB,Memory_Increase_MB,Correct,Mean_LCP,Max_LCP,BWT_Runs,r_over_n,n_over_r,Status,Trial
+Datasets/Controls/synthetic_control_1Mb_1.fa,CONTROL,1000000,1.0,1,0.0,0.499956,manber_myers,7.5598172360005265,178.3046875,71.9140625,106.390625,True,9.161122,19,749853,0.749853,1.3335947178980414,success,1
+Datasets/Controls/synthetic_control_1Mb_1.fa,CONTROL,1000000,1.0,1,0.0,0.499956,larsson_sadakane,5.913659975998598,163.01953125,71.9140625,91.10546875,True,9.161122,19,749853,0.749853,1.3335947178980414,success,1
+Datasets/Controls/synthetic_control_1Mb_1.fa,CONTROL,1000000,1.0,1,0.0,0.499956,sais,1.8140953620004439,222.8359375,71.9140625,150.921875,True,9.161122,19,749853,0.749853,1.3335947178980414,success,1
+Datasets/Controls/synthetic_control_1Mb_1.fa,CONTROL,1000000,1.0,1,0.0,0.499956,pfp,5.3932332639997185,432.37890625,71.9140625,360.46484375,True,9.161122,19,749853,0.749853,1.3335947178980414,success,1

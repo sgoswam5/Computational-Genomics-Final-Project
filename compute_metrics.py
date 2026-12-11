@@ -1,6 +1,6 @@
 
-#Data Analytics
-#.fa + Suffix Array --> .csv
+#calculate metrics from suffix arrays
+#write the metrics for each FASTA file to CSV
 
 #connect constructor outputs to logic from compute_metrics_full_pipeline
 
@@ -68,14 +68,14 @@ def get_metadata(path, sequence):
 
 def compute_metrics(sequence, sa):
 
-    # import Suffix Arrays
+
     #suffix array is passed in from the constructor
 
-    # runs Kasai’s algorithm to generate the LCP array
+    #use Kasai's algorithm to build the LCP array
 
-    # calculate the number of BWT runs
+    #calculate the number of BWT runs
 
-    # extract LCP_max and LCP_mean
+    #extract LCP_max and LCP_mean
 
     metrics = get_inherent_metrics(sequence, sa)
 
@@ -88,7 +88,7 @@ def compute_metrics(sequence, sa):
     }
 
 
-# save these statistics to a CSV tied to the filename.
+#save the metrics to the requested CSV file
 def save_metrics(results, output_path):
 
     output_path = Path(output_path)

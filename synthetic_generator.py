@@ -1,5 +1,5 @@
-#Data Generation
-#Hyperparameters --> .fa (FASTA)
+#generate synthetic sequences
+#write a FASTA file for each parameter setting
 
 import os
 
@@ -10,10 +10,10 @@ def write_fasta(filepath, header, sequence, line_length=80):
     """Writes a DNA sequence to a standard FASTA file format."""
     with open(filepath, 'w') as f:
         f.write(f">{header}\n")
-        # Chunk sequence into fixed-width lines (standard FASTA format)
+        #chunk sequence into fixed-width lines (standard FASTA format)
         f.writelines(sequence[i:i+line_length] + '\n' for i in range(0, len(sequence), line_length))
 
-# part 1: numpy.random to generate the uniform random ATGC sequences
+#generate uniform random sequences for the controls
 
 def generate_control_sequence(length, seed=42):
     """
@@ -22,11 +22,11 @@ def generate_control_sequence(length, seed=42):
     np.random.seed(seed)
     bases = np.array(['A', 'C', 'G', 'T'])
     
-    # Generate random indices and map to bases
+    #generate random indices and map to bases
     indices = np.random.randint(0, 4, size=length)
     return ''.join(bases[indices])
 
-#part 2: generator function for the Synthetic Repeats to build custom FASTA files.
+#generate synthetic tandem repeats
 
 def generate_synthetic_repeats(unit_length, copy_number, divergence_rate, seed=42):
     """
@@ -36,22 +36,22 @@ def generate_synthetic_repeats(unit_length, copy_number, divergence_rate, seed=4
     np.random.seed(seed)
     bases = np.array(['A', 'C', 'G', 'T'])
     
-    # 1. Generate the foundational repeating unit
+    #generate the foundational repeating unit
     unit_indices = np.random.randint(0, 4, size=unit_length)
     base_unit = bases[unit_indices]
     
-    # 2. Duplicate the unit to achieve the target copy number
+    #duplicate the unit to achieve the target copy number
     full_sequence = np.tile(base_unit, copy_number)
     
-    # 3. Introduce divergence (point mutations)
+    #introduce divergence (point mutations)
     total_bases = unit_length * copy_number
     num_mutations = int(total_bases * divergence_rate)
     
     if num_mutations > 0:
-        # Select random distinct positions across the entire sequence to mutate
+        #select random distinct positions across the entire sequence to mutate
         mutation_indices = np.random.choice(total_bases, num_mutations, replace=False)
         
-        # Apply mutations ensuring the new base is strictly different from the old base
+        #apply mutations ensuring the new base is strictly different from the old base
         for idx in mutation_indices:
             current_base = full_sequence[idx]
             possible_mutations = np.setdiff1d(bases, current_base)
@@ -59,14 +59,14 @@ def generate_synthetic_repeats(unit_length, copy_number, divergence_rate, seed=4
             
     return ''.join(full_sequence)
 
-# main 
+#main
 
 def main():
-    # Setup output directory
+    #set up the output directory
     output_dir = "data/synthetic"
     os.makedirs(output_dir, exist_ok=True)
     
-    # Define target sizes (1 Mb, 2 Mb, 4 Mb)
+    #define target sizes (1 Mb, 2 Mb, 4 Mb)
     MB = 1_000_000
     target_sizes = [1 * MB, 2 * MB, 4 * MB]
     
@@ -79,10 +79,10 @@ def main():
 
     print("\nGenerating Synthetic Repeat Sweeps...")
     
-    # Sweep 1: Varying Divergence (fixed length 1Mb, fixed unit 10kb, 100 copies)
+    #vary divergence with a fixed 10 kb unit and 100 copies
     unit_len = 10_000
     copies = 100
-    divergences = [0.0, 0.01, 0.05, 0.10] # 0%, 1%, 5%, 10% divergence
+    divergences = [0.0, 0.01, 0.05, 0.10] #0%, 1%, 5%, 10% divergence
     
     for div in divergences:
         seq = generate_synthetic_repeats(unit_len, copies, div)
@@ -91,8 +91,8 @@ def main():
         write_fasta(filepath, f"Synthetic_div{div}", seq)
         print(f"  -> Saved {filepath}")
         
-    # Sweep 2: Varying Unit Length (fixed length 1Mb, 0% divergence)
-    # 100bp * 10000 copies = 1Mb | 1kb * 1000 copies = 1Mb | 100kb * 10 copies = 1Mb
+    #vary the unit length in 1 Mb sequences with no divergence
+    #100bp * 10000 copies = 1Mb | 1kb * 1000 copies = 1Mb | 100kb * 10 copies = 1Mb
     unit_lengths = [100, 1_000, 100_000] 
     
     for length in unit_lengths:

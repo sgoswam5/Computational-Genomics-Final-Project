@@ -83,15 +83,15 @@ from typing import Callable
 
 import numpy as np
 
-# --------------------------------------------------------------------------------------
-# Sequence primitives. Encoding: A=0 C=1 G=2 T=3, so
-#   complement = 3 - x,  transition = x ^ 2 (A<->G, C<->T),  transversion = x ^ 1 | x ^ 3
-# --------------------------------------------------------------------------------------
+
+#encode bases as A=0, C=1, G=2 and T=3
+#use 3 - x for complements, x ^ 2 for transitions and x ^ 1 or x ^ 3 for transversions
+
 ALPHABET = np.frombuffer(b"ACGT", dtype=np.uint8)
 LOOKUP = np.full(256, 255, dtype=np.uint8)
 for _i, _c in enumerate(b"ACGT"):
     LOOKUP[_c] = _i
-    LOOKUP[_c + 32] = _i  # lowercase
+    LOOKUP[_c + 32] = _i #lowercase
 
 
 def random_seq(rng: np.random.Generator, n: int, gc: float = 0.5) -> np.ndarray:
@@ -107,7 +107,7 @@ def revcomp(s: np.ndarray) -> np.ndarray:
 
 def encode(text: str) -> np.ndarray:
     arr = LOOKUP[np.frombuffer(text.encode(), dtype=np.uint8)]
-    return arr[arr != 255]  # drops N / IUPAC / whitespace
+    return arr[arr != 255] #drops N / IUPAC / whitespace
 
 
 def mutate(rng, seq, rate, indel_ratio=0.1, ts_tv=2.0, gc=0.41, mean_indel_len=2.0):
@@ -128,7 +128,7 @@ def mutate(rng, seq, rate, indel_ratio=0.1, ts_tv=2.0, gc=0.41, mean_indel_len=2
         is_ins = rng.random(pos.size) < 0.5
         pieces, prev = [], 0
         for p, ln, ins in zip(pos, lens, is_ins):
-            if p < prev:  # inside a previous deletion
+            if p < prev: #inside a previous deletion
                 continue
             pieces.append(s[prev:p])
             if ins:
@@ -147,9 +147,9 @@ def maybe_rc(rng, s, rc_frac):
     return s, "+"
 
 
-# --------------------------------------------------------------------------------------
-# Assembly helpers
-# --------------------------------------------------------------------------------------
+
+#assembly helpers
+
 class Builder:
     """Concatenates pieces and records feature coordinates (0-based, half-open)."""
 
@@ -181,7 +181,7 @@ def fill_elements(make: Callable[[int], tuple], target_bp: int):
             continue
         take = min(arr.size, target_bp - total)
         if take < arr.size:
-            # keep the 3' end for "+" elements (as truncation does), else the 5' end
+            #keep the 3' end for "+" elements (as truncation does), else the 5' end
             arr = arr[-take:] if strand == "+" else arr[:take]
             meta = dict(meta, trimmed=True)
         elems.append((arr, label, strand, meta))
@@ -200,7 +200,7 @@ def intersperse(rng, L, elements, gc, tsd_range=None):
         raise ValueError(f"repeats ({inserted} bp) exceed target length {L}; lower repeat_frac")
     bg = random_seq(rng, B, gc)
     lo = max(tsd) if tsd else 0
-    if B < lo:  # no room for TSDs
+    if B < lo: #no room for TSDs
         tsd, lo = [0] * len(elements), 0
         bg = random_seq(rng, L - sum(e[0].size for e in elements), gc)
         B = bg.size
@@ -210,7 +210,7 @@ def intersperse(rng, L, elements, gc, tsd_range=None):
         b.add(bg[prev:p])
         b.add(arr, label, strand, **meta)
         if t:
-            b.add(bg[p - t:p])  # target-site duplication: same bases on both sides
+            b.add(bg[p - t:p]) #target-site duplication: same bases on both sides
         prev = p
     b.add(bg[prev:])
     seq = b.build()
@@ -218,9 +218,9 @@ def intersperse(rng, L, elements, gc, tsd_range=None):
     return seq, b.features
 
 
-# --------------------------------------------------------------------------------------
-# Generators. Each returns (seq: uint8 array of length L, features: list[dict]).
-# --------------------------------------------------------------------------------------
+
+#return each sequence as a uint8 array of length L and its features as a list of dictionaries
+
 def gen_random(rng, L, gc=0.5):
     return random_seq(rng, L, gc), []
 
@@ -242,7 +242,7 @@ def gen_str(rng, L, motif_len=5, n_motifs=3, motifs=None, units_mean=40, min_uni
         while len(pool) < n_motifs and tries < 10000:
             tries += 1
             m = random_seq(rng, motif_len, gc)
-            key = min(bytes(np.roll(m, r)) for r in range(motif_len))  # rotation-canonical
+            key = min(bytes(np.roll(m, r)) for r in range(motif_len)) #rotation-canonical
             if (motif_len == 1 or _is_primitive(m)) and key not in seen:
                 seen.add(key)
                 pool.append(m)
@@ -273,7 +273,7 @@ def gen_tandem(rng, L, monomer_len=171, hor_monomers=12, monomer_div=0.25, hor_d
     unit = np.concatenate(monos)
     explicit = copies is not None
     if not explicit:
-        copies = max(1, math.ceil(repeat_frac * L / unit.size) + 1)  # +1: indels can shrink
+        copies = max(1, math.ceil(repeat_frac * L / unit.size) + 1) #+1: indels can shrink
     reps, b = [], Builder()
     for c in range(copies):
         if c > 0 and exact_dup_frac > 0 and rng.random() < exact_dup_frac:
@@ -364,7 +364,7 @@ def gen_segdup(rng, L, n_families=None, copies=2, seg_len=20000, seg_len_sigma=0
         raise ValueError(f"SDs ({total} bp) exceed L={L}; lower seg_len/copies/repeat_frac")
     order = rng.permutation(len(elems))
     seq, feats = intersperse(rng, L, [elems[i] for i in order], gc)
-    out = []  # expand tandem clusters into per-copy features
+    out = [] #expand tandem clusters into per-copy features
     for f in feats:
         if f["label"] == "SD_cluster":
             out.extend(dict(s, start=s["start"] + f["start"], end=s["end"] + f["start"]) for s in f["sub"])
@@ -390,9 +390,9 @@ def gen_haplotypes(rng, L, n_haplotypes=8, snv_rate=0.001, indel_ratio=0.1, ts_t
     return seq, feats
 
 
-# --------------------------------------------------------------------------------------
-# Presets (one per class) and one-at-a-time sweeps
-# --------------------------------------------------------------------------------------
+
+#presets (one per class) and one-at-a-time sweeps
+
 KINDS: dict[str, tuple[Callable, dict]] = {
     "random": (gen_random, dict(gc=0.5)),
     "str": (gen_str, dict(motif_len=5, n_motifs=3, units_mean=40, purity=0.98, repeat_frac=0.03)),
@@ -406,7 +406,7 @@ KINDS: dict[str, tuple[Callable, dict]] = {
     "haplotypes": (gen_haplotypes, dict(n_haplotypes=8, snv_rate=0.001)),
 }
 
-# Extra overrides applied to every sweep of a kind, so only the swept parameter varies.
+#extra overrides applied to every sweep of a kind, so only the swept parameter varies
 SWEEP_BASE = {
     "alu": dict(div_sd=0.0),
     "l1": dict(div_sd=0.0),
@@ -457,9 +457,9 @@ def generate(kind, L, seed=0, **overrides):
     return seq, feats, params
 
 
-# --------------------------------------------------------------------------------------
-# I/O
-# --------------------------------------------------------------------------------------
+
+#read parameters and write result files
+
 def fmt_len(L):
     L = int(L)
     if L % 1_000_000 == 0:

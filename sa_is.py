@@ -1,8 +1,11 @@
 def ls_classification(string):
     n = len(string)
     ls_array = bytearray(n)
+    #mark the sentinel as S-type
     ls_array[n - 1] = 1
 
+    #classify suffixes from right to left
+    #if the characters are equal, use the next suffix's type
     for i in range(n - 2, -1, -1):
         if string[i] > string[i + 1]:
             ls_array[i] = 0
@@ -16,6 +19,7 @@ def ls_classification(string):
 def is_LMS(offset, ls_array):
     if offset <= 0:
         return False
+    #an LMS position is S-type and follows an L-type position
     return ls_array[offset] == 1 and ls_array[offset - 1] == 0
 
 def find_LMS_positions(ls_array):
@@ -30,6 +34,7 @@ def build_buckets(string, alphabet):
     bucket_heads = {}
     total = 0
 
+    #use the character counts to find where each bucket starts and ends
     for char in counts.keys():
         bucket_heads[char] = total
         total += counts[char]
@@ -42,11 +47,13 @@ def induce(string, ls_array, lms_positions, alphabet):
     heads, ends = build_buckets(string, alphabet)
     SA = [-1] * n
 
+    #put the LMS suffixes at the ends of their buckets
     for pos in reversed(lms_positions):
         char = string[pos]
         SA[ends[char] - 1] = pos
         ends[char] -= 1
 
+    #scan from left to right and place L-type suffixes at bucket starts
     for i in range(n):
         pos = SA[i]
         if pos > 0 and ls_array[pos - 1] == 0:
@@ -56,6 +63,7 @@ def induce(string, ls_array, lms_positions, alphabet):
 
     heads, ends = build_buckets(string, alphabet)
 
+    #scan from right to left and place S-type suffixes at bucket ends
     for i in reversed(range(n)):
         pos = SA[i]
         if pos > 0 and ls_array[pos - 1] == 1:
@@ -77,7 +85,7 @@ def sa_is(string, alphabet="$ACGT"):
 
     sorted_lms = [pos for pos in SA if is_LMS(pos, ls_array)]
 
-    # Determine the end of each LMS substring.
+    #find where each LMS substring ends
     lms_ends = {}
     for i in range(len(lms_positions) - 1):
         start = lms_positions[i]
@@ -85,22 +93,22 @@ def sa_is(string, alphabet="$ACGT"):
 
     lms_ends[lms_positions[-1]] = n
 
-    # Assign name to each LMS substring
+    #assign the same name to equal LMS substrings
     names = {}
     name = -1
-    previous = None
+    previous_substring = None
 
     for pos in sorted_lms:
         end = lms_ends[pos]
-        current = string[pos:end]
+        current_substring = string[pos:end]
 
-        if current != previous:
+        if current_substring != previous_substring:
             name += 1
 
         names[pos] = name
-        previous = current
+        previous_substring = current_substring
 
-    # Preserve original positional order.
+    #put the names in their original order to build the reduced string
     reduced_string = [names[pos] for pos in lms_positions]
     number_of_names = name + 1
 
@@ -108,22 +116,22 @@ def sa_is(string, alphabet="$ACGT"):
         sorted_lms_suffixes = sorted_lms
 
     else:
-        # The reduced string already ends in its sentinel, 0.
+        #sort the reduced string, which already ends with sentinel 0
         reduced_SA = sa_is(
             reduced_string,
             range(number_of_names),
         )
 
-        # Map reduced suffix order back to original LMS positions.
+        #use the reduced suffix order to sort the original LMS positions
         sorted_lms_suffixes = [
             lms_positions[i] for i in reduced_SA
         ]
 
-    # Final induction: establish complete suffix order.
+    #use the sorted LMS suffixes to sort all suffixes
     return induce(string, ls_array, sorted_lms_suffixes, alphabet)
 
 def suffix_array_sais(sequence):
-    # Add the sentinel for SA-IS and remove its suffix from the output.
+    #add the sentinel before sorting and remove its suffix from the result
     return sa_is(sequence + "$")[1:]
 
 

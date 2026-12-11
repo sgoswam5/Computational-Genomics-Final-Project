@@ -35,7 +35,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# output prefix -> generator kind (in the order they appear in the generator's usage)
+#map output prefixes to generator kinds in the generator's usage order
 TYPES = {
     "STR": "str",
     "TANDEM": "tandem",

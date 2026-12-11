@@ -4179,3 +4179,86 @@ Loading: results/benchmark_2Mb.csv
 Loading: results/benchmark_4Mb.csv
 Saved combined results and summaries
 Finished all experiments: Thu Dec 10 21:01:53 EST 2026
+Starting experiments: Fri Dec 11 15:01:20 EST 2026
+Linux DESKTOP-4SKB8AJ 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+Architecture:                         x86_64
+CPU op-mode(s):                       32-bit, 64-bit
+Address sizes:                        48 bits physical, 48 bits virtual
+Byte Order:                           Little Endian
+CPU(s):                               12
+On-line CPU(s) list:                  0-11
+Vendor ID:                            AuthenticAMD
+Model name:                           AMD Ryzen 5 7600X 6-Core Processor
+CPU family:                           25
+Model:                                97
+Thread(s) per core:                   2
+Core(s) per socket:                   6
+Socket(s):                            1
+Stepping:                             2
+BogoMIPS:                             9399.79
+Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                       AMD-V
+Hypervisor vendor:                    Microsoft
+Virtualization type:                  full
+L1d cache:                            192 KiB (6 instances)
+L1i cache:                            192 KiB (6 instances)
+L2 cache:                             6 MiB (6 instances)
+L3 cache:                             32 MiB (1 instance)
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Mitigation; safe RET, no microcode
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       478Mi        14Gi       3.0Mi       389Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+Python 3.11.18
+Testing algorithms
+Naive passed all 159 tests
+Manber-Myers passed all 159 tests
+Larsson-Sadakane passed all 159 tests
+SA-IS passed all 159 tests
+PFP passed all 159 tests
+Generating small datasets
+Generated 21 sequences of length 1000
+Generated 21 sequences of length 10000
+Generated 21 sequences of length 50000
+Generated 21 sequences of length 100000
+Running preliminary experiment
+Number of datasets: 1
+Number of experiments: 4
+[1/4] Controls/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 7.5598 seconds
+Peak Memory: 178.3 MB
+Correct: True
+
+[2/4] Controls/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 5.9137 seconds
+Peak Memory: 163.02 MB
+Correct: True
+
+[3/4] Controls/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 1.8141 seconds
+Peak Memory: 222.84 MB
+Correct: True
+
+[4/4] Controls/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 5.3932 seconds
+Peak Memory: 432.38 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/preliminary_temp.csv
