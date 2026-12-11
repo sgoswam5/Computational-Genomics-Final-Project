@@ -1,4 +1,7 @@
+
 import sys #needed to get cmd line arguments
+from functools import cmp_to_key
+
 
 def suffix_array_naive(sequence):
     n = len(sequence)
@@ -6,11 +9,32 @@ def suffix_array_naive(sequence):
     #create a list containing the starting index of every suffix
     sa = list(range(n))
 
-    #sort the suffixes alphabetically based on the substring starting at each index
-    #the sort function compares these suffixes lexicographically
-    sa.sort(key=lambda i: sequence[i:])
+    #compare two suffixes character by character
+    def compare_suffixes(i, j):
+        while i < n and j < n:
 
-    #return the sorted starting indices of the suffixes
+            if sequence[i] < sequence[j]:
+                return -1
+
+            if sequence[i] > sequence[j]:
+                return 1
+
+            i += 1
+            j += 1
+
+        #if one suffix ends first, it is smaller
+        if i == n and j == n:
+            return 0
+        elif i == n:
+            return -1
+        else:
+            return 1
+
+    #sort the suffixes alphabetically based on the substring starting at each index
+    #compare the suffixes without creating copies of the substrings
+    sa.sort(key=cmp_to_key(compare_suffixes))
+
+    #return the sorted starting indices
     return sa
 
 
