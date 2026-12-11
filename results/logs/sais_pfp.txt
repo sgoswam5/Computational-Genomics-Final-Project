@@ -1,0 +1,7 @@
+Started: Thu Dec 10 19:39:57 EST 2026
+Naive passed all 159 tests
+Manber-Myers passed all 159 tests
+Larsson-Sadakane passed all 159 tests
+Number of datasets: 1
+Number of experiments: 2
+[1/2] Controls/synthetic_control_1Mb_1.fa sais Trial 1

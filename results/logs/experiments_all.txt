@@ -1,0 +1,4181 @@
+Starting experiments: Thu Dec 10 19:43:30 EST 2026
+Linux DESKTOP-4SKB8AJ 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+Architecture:                         x86_64
+CPU op-mode(s):                       32-bit, 64-bit
+Address sizes:                        48 bits physical, 48 bits virtual
+Byte Order:                           Little Endian
+CPU(s):                               12
+On-line CPU(s) list:                  0-11
+Vendor ID:                            AuthenticAMD
+Model name:                           AMD Ryzen 5 7600X 6-Core Processor
+CPU family:                           25
+Model:                                97
+Thread(s) per core:                   2
+Core(s) per socket:                   6
+Socket(s):                            1
+Stepping:                             2
+BogoMIPS:                             9399.81
+Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                       AMD-V
+Hypervisor vendor:                    Microsoft
+Virtualization type:                  full
+L1d cache:                            192 KiB (6 instances)
+L1i cache:                            192 KiB (6 instances)
+L2 cache:                             6 MiB (6 instances)
+L3 cache:                             32 MiB (1 instance)
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Mitigation; safe RET, no microcode
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       491Mi        14Gi       3.0Mi       319Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+Python 3.11.18
+Testing algorithms
+Naive passed all 159 tests
+Manber-Myers passed all 159 tests
+Larsson-Sadakane passed all 159 tests
+SA-IS passed all 159 tests
+PFP passed all 159 tests
+Generating small datasets
+Generated 21 sequences of length 1000
+Generated 21 sequences of length 10000
+Generated 21 sequences of length 50000
+Generated 21 sequences of length 100000
+Running preliminary experiment
+Number of datasets: 1
+Number of experiments: 4
+[1/4] Controls/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 7.2059 seconds
+Peak Memory: 178.1 MB
+Correct: True
+
+[2/4] Controls/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 5.3881 seconds
+Peak Memory: 162.98 MB
+Correct: True
+
+[3/4] Controls/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 1.7662 seconds
+Peak Memory: 222.82 MB
+Correct: True
+
+[4/4] Controls/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 4.915 seconds
+Peak Memory: 432.25 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/preliminary.csv
+
+Running experiments for 1kb
+Algorithms: naive manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 105
+[1/105] small_1000/synthetic_control_1Mb_1.fa naive Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[2/105] small_1000/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[3/105] small_1000/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[4/105] small_1000/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[5/105] small_1000/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[6/105] small_1000/synthetic_control_1Mb_2.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[7/105] small_1000/synthetic_control_1Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[8/105] small_1000/synthetic_control_1Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[9/105] small_1000/synthetic_control_1Mb_2.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[10/105] small_1000/synthetic_control_1Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[11/105] small_1000/synthetic_control_1Mb_3.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[12/105] small_1000/synthetic_control_1Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0011 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[13/105] small_1000/synthetic_control_1Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[14/105] small_1000/synthetic_control_1Mb_3.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[15/105] small_1000/synthetic_control_1Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[16/105] small_1000/HAPLOTYPE_1.fa naive Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[17/105] small_1000/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[18/105] small_1000/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[19/105] small_1000/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[20/105] small_1000/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[21/105] small_1000/HAPLOTYPE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0021 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[22/105] small_1000/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[23/105] small_1000/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[24/105] small_1000/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[25/105] small_1000/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[26/105] small_1000/HAPLOTYPE_3.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[27/105] small_1000/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[28/105] small_1000/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[29/105] small_1000/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[30/105] small_1000/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[31/105] small_1000/LINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[32/105] small_1000/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[33/105] small_1000/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[34/105] small_1000/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0011 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[35/105] small_1000/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[36/105] small_1000/LINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[37/105] small_1000/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[38/105] small_1000/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[39/105] small_1000/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[40/105] small_1000/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[41/105] small_1000/LINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[42/105] small_1000/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[43/105] small_1000/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[44/105] small_1000/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[45/105] small_1000/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0021 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[46/105] small_1000/SEGDUP_1.fa naive Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[47/105] small_1000/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[48/105] small_1000/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[49/105] small_1000/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[50/105] small_1000/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[51/105] small_1000/SEGDUP_2.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[52/105] small_1000/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[53/105] small_1000/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0023 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[54/105] small_1000/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[55/105] small_1000/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[56/105] small_1000/SEGDUP_3.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[57/105] small_1000/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[58/105] small_1000/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[59/105] small_1000/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[60/105] small_1000/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[61/105] small_1000/SINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[62/105] small_1000/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[63/105] small_1000/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[64/105] small_1000/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[65/105] small_1000/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[66/105] small_1000/SINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[67/105] small_1000/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[68/105] small_1000/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[69/105] small_1000/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[70/105] small_1000/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[71/105] small_1000/SINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[72/105] small_1000/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0011 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[73/105] small_1000/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[74/105] small_1000/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[75/105] small_1000/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[76/105] small_1000/STR_1.fa naive Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[77/105] small_1000/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[78/105] small_1000/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[79/105] small_1000/STR_1.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[80/105] small_1000/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0021 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[81/105] small_1000/STR_2.fa naive Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[82/105] small_1000/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[83/105] small_1000/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[84/105] small_1000/STR_2.fa sais Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[85/105] small_1000/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[86/105] small_1000/STR_3.fa naive Trial 1
+Status: success
+Runtime: 0.0016 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[87/105] small_1000/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0009 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[88/105] small_1000/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0015 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[89/105] small_1000/STR_3.fa sais Trial 1
+Status: success
+Runtime: 0.0008 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[90/105] small_1000/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[91/105] small_1000/TANDEM_1.fa naive Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[92/105] small_1000/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0012 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[93/105] small_1000/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[94/105] small_1000/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[95/105] small_1000/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0021 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[96/105] small_1000/TANDEM_2.fa naive Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[97/105] small_1000/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0012 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[98/105] small_1000/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.002 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[99/105] small_1000/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[100/105] small_1000/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0019 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[101/105] small_1000/TANDEM_3.fa naive Trial 1
+Status: success
+Runtime: 0.0018 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[102/105] small_1000/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0012 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[103/105] small_1000/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0017 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[104/105] small_1000/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 0.001 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+[105/105] small_1000/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 0.003 seconds
+Peak Memory: 72.08 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_1kb.csv
+Finished experiments for 1kb
+
+Running experiments for 10kb
+Algorithms: naive manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 105
+[1/105] small_10000/synthetic_control_1Mb_1.fa naive Trial 1
+Status: success
+Runtime: 0.0273 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[2/105] small_10000/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0109 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[3/105] small_10000/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0179 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[4/105] small_10000/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 0.0095 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[5/105] small_10000/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0223 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[6/105] small_10000/synthetic_control_1Mb_2.fa naive Trial 1
+Status: success
+Runtime: 0.0269 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[7/105] small_10000/synthetic_control_1Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0102 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[8/105] small_10000/synthetic_control_1Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0193 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[9/105] small_10000/synthetic_control_1Mb_2.fa sais Trial 1
+Status: success
+Runtime: 0.0095 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[10/105] small_10000/synthetic_control_1Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0225 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[11/105] small_10000/synthetic_control_1Mb_3.fa naive Trial 1
+Status: success
+Runtime: 0.0269 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[12/105] small_10000/synthetic_control_1Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0107 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[13/105] small_10000/synthetic_control_1Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0179 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[14/105] small_10000/synthetic_control_1Mb_3.fa sais Trial 1
+Status: success
+Runtime: 0.0083 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[15/105] small_10000/synthetic_control_1Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0207 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[16/105] small_10000/HAPLOTYPE_1.fa naive Trial 1
+Status: success
+Runtime: 0.0275 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[17/105] small_10000/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0103 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[18/105] small_10000/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0176 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[19/105] small_10000/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0094 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[20/105] small_10000/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0213 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[21/105] small_10000/HAPLOTYPE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0271 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[22/105] small_10000/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0136 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[23/105] small_10000/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0188 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[24/105] small_10000/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0163 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[25/105] small_10000/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0234 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[26/105] small_10000/HAPLOTYPE_3.fa naive Trial 1
+Status: success
+Runtime: 0.0283 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[27/105] small_10000/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0102 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[28/105] small_10000/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0175 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[29/105] small_10000/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0096 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[30/105] small_10000/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0225 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[31/105] small_10000/LINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.0283 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[32/105] small_10000/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.015 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[33/105] small_10000/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0196 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[34/105] small_10000/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0095 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[35/105] small_10000/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0223 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[36/105] small_10000/LINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0275 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[37/105] small_10000/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0141 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[38/105] small_10000/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0215 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[39/105] small_10000/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0104 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[40/105] small_10000/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0207 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[41/105] small_10000/LINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.0273 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[42/105] small_10000/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0105 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[43/105] small_10000/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0174 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[44/105] small_10000/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0091 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[45/105] small_10000/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0199 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[46/105] small_10000/SEGDUP_1.fa naive Trial 1
+Status: success
+Runtime: 0.0282 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[47/105] small_10000/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0101 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[48/105] small_10000/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0175 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[49/105] small_10000/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 0.0083 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[50/105] small_10000/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0194 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[51/105] small_10000/SEGDUP_2.fa naive Trial 1
+Status: success
+Runtime: 0.0277 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[52/105] small_10000/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0106 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[53/105] small_10000/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0184 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[54/105] small_10000/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 0.0086 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[55/105] small_10000/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0197 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[56/105] small_10000/SEGDUP_3.fa naive Trial 1
+Status: success
+Runtime: 0.031 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[57/105] small_10000/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0109 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[58/105] small_10000/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0177 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[59/105] small_10000/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 0.01 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[60/105] small_10000/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0212 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[61/105] small_10000/SINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.0273 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[62/105] small_10000/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0134 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[63/105] small_10000/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0194 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[64/105] small_10000/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0092 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[65/105] small_10000/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0224 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[66/105] small_10000/SINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.0318 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[67/105] small_10000/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0135 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[68/105] small_10000/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0197 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[69/105] small_10000/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0097 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[70/105] small_10000/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0336 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[71/105] small_10000/SINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.0308 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[72/105] small_10000/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0144 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[73/105] small_10000/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0198 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[74/105] small_10000/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0096 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[75/105] small_10000/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0219 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[76/105] small_10000/STR_1.fa naive Trial 1
+Status: success
+Runtime: 0.0278 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[77/105] small_10000/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0177 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[78/105] small_10000/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0216 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[79/105] small_10000/STR_1.fa sais Trial 1
+Status: success
+Runtime: 0.0096 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[80/105] small_10000/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0211 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[81/105] small_10000/STR_2.fa naive Trial 1
+Status: success
+Runtime: 0.0276 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[82/105] small_10000/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.018 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[83/105] small_10000/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0218 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[84/105] small_10000/STR_2.fa sais Trial 1
+Status: success
+Runtime: 0.0095 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[85/105] small_10000/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0211 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[86/105] small_10000/STR_3.fa naive Trial 1
+Status: success
+Runtime: 0.0269 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[87/105] small_10000/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0102 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[88/105] small_10000/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0177 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[89/105] small_10000/STR_3.fa sais Trial 1
+Status: success
+Runtime: 0.0095 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[90/105] small_10000/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0213 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[91/105] small_10000/TANDEM_1.fa naive Trial 1
+Status: success
+Runtime: 0.0643 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[92/105] small_10000/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0207 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[93/105] small_10000/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0243 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[94/105] small_10000/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 0.0091 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[95/105] small_10000/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0201 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[96/105] small_10000/TANDEM_2.fa naive Trial 1
+Status: success
+Runtime: 0.0662 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[97/105] small_10000/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0241 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[98/105] small_10000/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.026 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[99/105] small_10000/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 0.0093 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[100/105] small_10000/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 0.0207 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[101/105] small_10000/TANDEM_3.fa naive Trial 1
+Status: success
+Runtime: 0.0733 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[102/105] small_10000/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0242 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[103/105] small_10000/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.0261 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[104/105] small_10000/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 0.0092 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+[105/105] small_10000/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 0.0205 seconds
+Peak Memory: 72.05 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_10kb.csv
+Finished experiments for 10kb
+
+Running experiments for 50kb
+Algorithms: naive manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 105
+[1/105] small_50000/synthetic_control_1Mb_1.fa naive Trial 1
+Status: success
+Runtime: 0.1938 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[2/105] small_50000/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0991 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[3/105] small_50000/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.133 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[4/105] small_50000/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 0.055 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[5/105] small_50000/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1444 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[6/105] small_50000/synthetic_control_1Mb_2.fa naive Trial 1
+Status: success
+Runtime: 0.2018 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[7/105] small_50000/synthetic_control_1Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0629 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[8/105] small_50000/synthetic_control_1Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1136 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[9/105] small_50000/synthetic_control_1Mb_2.fa sais Trial 1
+Status: success
+Runtime: 0.0507 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[10/105] small_50000/synthetic_control_1Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1857 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[11/105] small_50000/synthetic_control_1Mb_3.fa naive Trial 1
+Status: success
+Runtime: 0.2026 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[12/105] small_50000/synthetic_control_1Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0655 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[13/105] small_50000/synthetic_control_1Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1149 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[14/105] small_50000/synthetic_control_1Mb_3.fa sais Trial 1
+Status: success
+Runtime: 0.0536 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[15/105] small_50000/synthetic_control_1Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1348 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[16/105] small_50000/HAPLOTYPE_1.fa naive Trial 1
+Status: success
+Runtime: 0.2118 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[17/105] small_50000/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1033 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[18/105] small_50000/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1518 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[19/105] small_50000/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0583 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[20/105] small_50000/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1482 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[21/105] small_50000/HAPLOTYPE_2.fa naive Trial 1
+Status: success
+Runtime: 0.2029 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[22/105] small_50000/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0651 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[23/105] small_50000/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1148 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[24/105] small_50000/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0481 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[25/105] small_50000/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1305 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[26/105] small_50000/HAPLOTYPE_3.fa naive Trial 1
+Status: success
+Runtime: 0.2141 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[27/105] small_50000/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0617 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[28/105] small_50000/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1136 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[29/105] small_50000/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0485 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[30/105] small_50000/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1308 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[31/105] small_50000/LINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.1995 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[32/105] small_50000/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0849 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[33/105] small_50000/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1302 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[34/105] small_50000/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0499 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[35/105] small_50000/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1362 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[36/105] small_50000/LINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.2015 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[37/105] small_50000/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1048 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[38/105] small_50000/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1378 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[39/105] small_50000/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.0482 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[40/105] small_50000/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1383 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[41/105] small_50000/LINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.2054 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[42/105] small_50000/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1079 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[43/105] small_50000/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1346 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[44/105] small_50000/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0499 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[45/105] small_50000/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1328 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[46/105] small_50000/SEGDUP_1.fa naive Trial 1
+Status: success
+Runtime: 0.2067 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[47/105] small_50000/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0599 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[48/105] small_50000/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1098 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[49/105] small_50000/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 0.0483 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[50/105] small_50000/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1501 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[51/105] small_50000/SEGDUP_2.fa naive Trial 1
+Status: success
+Runtime: 0.2005 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[52/105] small_50000/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0839 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[53/105] small_50000/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.126 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[54/105] small_50000/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 0.0526 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[55/105] small_50000/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1336 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[56/105] small_50000/SEGDUP_3.fa naive Trial 1
+Status: success
+Runtime: 0.2126 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[57/105] small_50000/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.0837 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[58/105] small_50000/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1301 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[59/105] small_50000/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 0.0528 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[60/105] small_50000/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1343 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[61/105] small_50000/SINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.2023 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[62/105] small_50000/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1326 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[63/105] small_50000/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1502 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[64/105] small_50000/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0505 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[65/105] small_50000/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1487 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[66/105] small_50000/SINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.2031 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[67/105] small_50000/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1084 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[68/105] small_50000/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1433 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[69/105] small_50000/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.051 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[70/105] small_50000/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1378 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[71/105] small_50000/SINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.2081 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[72/105] small_50000/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1072 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[73/105] small_50000/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1322 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[74/105] small_50000/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.0493 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[75/105] small_50000/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1365 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[76/105] small_50000/STR_1.fa naive Trial 1
+Status: success
+Runtime: 0.2183 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[77/105] small_50000/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1264 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[78/105] small_50000/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1495 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[79/105] small_50000/STR_1.fa sais Trial 1
+Status: success
+Runtime: 0.0493 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[80/105] small_50000/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 0.1382 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[81/105] small_50000/STR_2.fa naive Trial 1
+Status: success
+Runtime: 0.2158 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[82/105] small_50000/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1528 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[83/105] small_50000/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1537 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[84/105] small_50000/STR_2.fa sais Trial 1
+Status: success
+Runtime: 0.0478 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[85/105] small_50000/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1345 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[86/105] small_50000/STR_3.fa naive Trial 1
+Status: success
+Runtime: 0.2119 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[87/105] small_50000/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1523 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[88/105] small_50000/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1546 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[89/105] small_50000/STR_3.fa sais Trial 1
+Status: success
+Runtime: 0.0507 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[90/105] small_50000/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1323 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[91/105] small_50000/TANDEM_1.fa naive Trial 1
+Status: success
+Runtime: 0.7827 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[92/105] small_50000/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1413 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[93/105] small_50000/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1598 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[94/105] small_50000/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 0.0486 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[95/105] small_50000/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 0.0969 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[96/105] small_50000/TANDEM_2.fa naive Trial 1
+Status: success
+Runtime: 0.7863 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[97/105] small_50000/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1434 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[98/105] small_50000/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1464 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[99/105] small_50000/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 0.0461 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[100/105] small_50000/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 0.1068 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[101/105] small_50000/TANDEM_3.fa naive Trial 1
+Status: success
+Runtime: 0.777 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[102/105] small_50000/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1607 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[103/105] small_50000/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.1786 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[104/105] small_50000/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 0.0485 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+[105/105] small_50000/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 0.1155 seconds
+Peak Memory: 72.1 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_50kb.csv
+Finished experiments for 50kb
+
+Running experiments for 100kb
+Algorithms: naive manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 105
+[1/105] small_100000/synthetic_control_1Mb_1.fa naive Trial 1
+Status: success
+Runtime: 0.4806 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[2/105] small_100000/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2374 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[3/105] small_100000/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2993 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[4/105] small_100000/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 0.1041 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[5/105] small_100000/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 0.3024 seconds
+Peak Memory: 87.55 MB
+Correct: True
+
+[6/105] small_100000/synthetic_control_1Mb_2.fa naive Trial 1
+Status: success
+Runtime: 0.4718 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[7/105] small_100000/synthetic_control_1Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2158 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[8/105] small_100000/synthetic_control_1Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3164 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[9/105] small_100000/synthetic_control_1Mb_2.fa sais Trial 1
+Status: success
+Runtime: 0.1087 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[10/105] small_100000/synthetic_control_1Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 0.3551 seconds
+Peak Memory: 87.38 MB
+Correct: True
+
+[11/105] small_100000/synthetic_control_1Mb_3.fa naive Trial 1
+Status: success
+Runtime: 0.4596 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[12/105] small_100000/synthetic_control_1Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.1819 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[13/105] small_100000/synthetic_control_1Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2637 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[14/105] small_100000/synthetic_control_1Mb_3.fa sais Trial 1
+Status: success
+Runtime: 0.1303 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[15/105] small_100000/synthetic_control_1Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 0.3189 seconds
+Peak Memory: 87.71 MB
+Correct: True
+
+[16/105] small_100000/HAPLOTYPE_1.fa naive Trial 1
+Status: success
+Runtime: 0.4577 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[17/105] small_100000/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2139 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[18/105] small_100000/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2958 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[19/105] small_100000/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0974 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[20/105] small_100000/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.3007 seconds
+Peak Memory: 87.67 MB
+Correct: True
+
+[21/105] small_100000/HAPLOTYPE_2.fa naive Trial 1
+Status: success
+Runtime: 0.4609 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[22/105] small_100000/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2312 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[23/105] small_100000/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2898 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[24/105] small_100000/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 0.1005 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[25/105] small_100000/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.2964 seconds
+Peak Memory: 87.35 MB
+Correct: True
+
+[26/105] small_100000/HAPLOTYPE_3.fa naive Trial 1
+Status: success
+Runtime: 0.4507 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[27/105] small_100000/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2246 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[28/105] small_100000/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2968 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[29/105] small_100000/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 0.102 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[30/105] small_100000/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.306 seconds
+Peak Memory: 87.59 MB
+Correct: True
+
+[31/105] small_100000/LINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.4777 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[32/105] small_100000/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.3239 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[33/105] small_100000/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3225 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[34/105] small_100000/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.0987 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[35/105] small_100000/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.3194 seconds
+Peak Memory: 87.83 MB
+Correct: True
+
+[36/105] small_100000/LINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.4785 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[37/105] small_100000/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.3413 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[38/105] small_100000/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3243 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[39/105] small_100000/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.1027 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[40/105] small_100000/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.2928 seconds
+Peak Memory: 87.59 MB
+Correct: True
+
+[41/105] small_100000/LINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.4756 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[42/105] small_100000/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4056 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[43/105] small_100000/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3509 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[44/105] small_100000/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.108 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[45/105] small_100000/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.3038 seconds
+Peak Memory: 87.28 MB
+Correct: True
+
+[46/105] small_100000/SEGDUP_1.fa naive Trial 1
+Status: success
+Runtime: 0.4579 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[47/105] small_100000/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2373 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[48/105] small_100000/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3048 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[49/105] small_100000/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 0.1052 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[50/105] small_100000/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 0.31 seconds
+Peak Memory: 87.69 MB
+Correct: True
+
+[51/105] small_100000/SEGDUP_2.fa naive Trial 1
+Status: success
+Runtime: 0.4767 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[52/105] small_100000/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2282 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[53/105] small_100000/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.2853 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[54/105] small_100000/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 0.1037 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[55/105] small_100000/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 0.3077 seconds
+Peak Memory: 87.45 MB
+Correct: True
+
+[56/105] small_100000/SEGDUP_3.fa naive Trial 1
+Status: success
+Runtime: 0.4651 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[57/105] small_100000/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.2155 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[58/105] small_100000/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3013 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[59/105] small_100000/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 0.1071 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[60/105] small_100000/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 0.3019 seconds
+Peak Memory: 87.29 MB
+Correct: True
+
+[61/105] small_100000/SINE_1.fa naive Trial 1
+Status: success
+Runtime: 0.4641 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[62/105] small_100000/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.3857 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[63/105] small_100000/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3768 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[64/105] small_100000/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 0.1083 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[65/105] small_100000/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 0.3093 seconds
+Peak Memory: 87.75 MB
+Correct: True
+
+[66/105] small_100000/SINE_2.fa naive Trial 1
+Status: success
+Runtime: 0.4668 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[67/105] small_100000/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4332 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[68/105] small_100000/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3591 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[69/105] small_100000/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 0.107 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[70/105] small_100000/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 0.3242 seconds
+Peak Memory: 87.5 MB
+Correct: True
+
+[71/105] small_100000/SINE_3.fa naive Trial 1
+Status: success
+Runtime: 0.4685 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[72/105] small_100000/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.3752 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[73/105] small_100000/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3406 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[74/105] small_100000/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 0.109 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[75/105] small_100000/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 0.322 seconds
+Peak Memory: 87.53 MB
+Correct: True
+
+[76/105] small_100000/STR_1.fa naive Trial 1
+Status: success
+Runtime: 0.4878 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[77/105] small_100000/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4626 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[78/105] small_100000/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3878 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[79/105] small_100000/STR_1.fa sais Trial 1
+Status: success
+Runtime: 0.0997 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[80/105] small_100000/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 0.3061 seconds
+Peak Memory: 87.89 MB
+Correct: True
+
+[81/105] small_100000/STR_2.fa naive Trial 1
+Status: success
+Runtime: 0.5039 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[82/105] small_100000/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4519 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[83/105] small_100000/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3997 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[84/105] small_100000/STR_2.fa sais Trial 1
+Status: success
+Runtime: 0.1007 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[85/105] small_100000/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 0.2971 seconds
+Peak Memory: 87.69 MB
+Correct: True
+
+[86/105] small_100000/STR_3.fa naive Trial 1
+Status: success
+Runtime: 0.6403 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[87/105] small_100000/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4647 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[88/105] small_100000/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.3917 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[89/105] small_100000/STR_3.fa sais Trial 1
+Status: success
+Runtime: 0.1014 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[90/105] small_100000/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 0.2966 seconds
+Peak Memory: 87.68 MB
+Correct: True
+
+[91/105] small_100000/TANDEM_1.fa naive Trial 1
+Status: success
+Runtime: 2.1093 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[92/105] small_100000/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 0.4018 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[93/105] small_100000/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.4209 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[94/105] small_100000/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 0.1009 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[95/105] small_100000/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 0.2072 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[96/105] small_100000/TANDEM_2.fa naive Trial 1
+Status: success
+Runtime: 2.0725 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[97/105] small_100000/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 0.5485 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[98/105] small_100000/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.5284 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[99/105] small_100000/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 0.1047 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[100/105] small_100000/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 0.2523 seconds
+Peak Memory: 76.7 MB
+Correct: True
+
+[101/105] small_100000/TANDEM_3.fa naive Trial 1
+Status: success
+Runtime: 2.0844 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[102/105] small_100000/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 0.456 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[103/105] small_100000/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 0.5178 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[104/105] small_100000/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 0.1044 seconds
+Peak Memory: 72.03 MB
+Correct: True
+
+[105/105] small_100000/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 0.2516 seconds
+Peak Memory: 75.29 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_100kb.csv
+Finished experiments for 100kb
+
+Running experiments for 1Mb
+Algorithms: manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 84
+[1/84] Controls/synthetic_control_1Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 5.8704 seconds
+Peak Memory: 178.4 MB
+Correct: True
+
+[2/84] Controls/synthetic_control_1Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 5.2939 seconds
+Peak Memory: 163.1 MB
+Correct: True
+
+[3/84] Controls/synthetic_control_1Mb_1.fa sais Trial 1
+Status: success
+Runtime: 1.6955 seconds
+Peak Memory: 222.86 MB
+Correct: True
+
+[4/84] Controls/synthetic_control_1Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 4.9805 seconds
+Peak Memory: 432.5 MB
+Correct: True
+
+[5/84] Controls/synthetic_control_1Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 6.1043 seconds
+Peak Memory: 178.2 MB
+Correct: True
+
+[6/84] Controls/synthetic_control_1Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 5.1436 seconds
+Peak Memory: 163.04 MB
+Correct: True
+
+[7/84] Controls/synthetic_control_1Mb_2.fa sais Trial 1
+Status: success
+Runtime: 1.5615 seconds
+Peak Memory: 222.75 MB
+Correct: True
+
+[8/84] Controls/synthetic_control_1Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 4.9421 seconds
+Peak Memory: 432.44 MB
+Correct: True
+
+[9/84] Controls/synthetic_control_1Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 6.0547 seconds
+Peak Memory: 178.53 MB
+Correct: True
+
+[10/84] Controls/synthetic_control_1Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 5.1896 seconds
+Peak Memory: 163.19 MB
+Correct: True
+
+[11/84] Controls/synthetic_control_1Mb_3.fa sais Trial 1
+Status: success
+Runtime: 1.7012 seconds
+Peak Memory: 222.75 MB
+Correct: True
+
+[12/84] Controls/synthetic_control_1Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 4.5588 seconds
+Peak Memory: 434.29 MB
+Correct: True
+
+[13/84] synthetic_1Mb/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 15.1813 seconds
+Peak Memory: 187.58 MB
+Correct: True
+
+[14/84] synthetic_1Mb/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 8.9412 seconds
+Peak Memory: 163.14 MB
+Correct: True
+
+[15/84] synthetic_1Mb/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 1.5042 seconds
+Peak Memory: 195.43 MB
+Correct: True
+
+[16/84] synthetic_1Mb/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 1.2322 seconds
+Peak Memory: 139.28 MB
+Correct: True
+
+[17/84] synthetic_1Mb/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 16.6866 seconds
+Peak Memory: 187.64 MB
+Correct: True
+
+[18/84] synthetic_1Mb/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 9.6156 seconds
+Peak Memory: 163.05 MB
+Correct: True
+
+[19/84] synthetic_1Mb/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 1.3787 seconds
+Peak Memory: 195.34 MB
+Correct: True
+
+[20/84] synthetic_1Mb/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 1.2507 seconds
+Peak Memory: 137.68 MB
+Correct: True
+
+[21/84] synthetic_1Mb/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 15.0098 seconds
+Peak Memory: 188.05 MB
+Correct: True
+
+[22/84] synthetic_1Mb/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 9.1094 seconds
+Peak Memory: 162.95 MB
+Correct: True
+
+[23/84] synthetic_1Mb/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 1.372 seconds
+Peak Memory: 195.33 MB
+Correct: True
+
+[24/84] synthetic_1Mb/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 1.1928 seconds
+Peak Memory: 139.03 MB
+Correct: True
+
+[25/84] synthetic_1Mb/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 15.0392 seconds
+Peak Memory: 186.0 MB
+Correct: True
+
+[26/84] synthetic_1Mb/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.4448 seconds
+Peak Memory: 163.27 MB
+Correct: True
+
+[27/84] synthetic_1Mb/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 1.7659 seconds
+Peak Memory: 207.59 MB
+Correct: True
+
+[28/84] synthetic_1Mb/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 4.9708 seconds
+Peak Memory: 474.24 MB
+Correct: True
+
+[29/84] synthetic_1Mb/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 12.9762 seconds
+Peak Memory: 185.91 MB
+Correct: True
+
+[30/84] synthetic_1Mb/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.062 seconds
+Peak Memory: 163.1 MB
+Correct: True
+
+[31/84] synthetic_1Mb/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 1.8275 seconds
+Peak Memory: 206.92 MB
+Correct: True
+
+[32/84] synthetic_1Mb/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 4.9428 seconds
+Peak Memory: 435.34 MB
+Correct: True
+
+[33/84] synthetic_1Mb/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 19.4495 seconds
+Peak Memory: 185.86 MB
+Correct: True
+
+[34/84] synthetic_1Mb/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 8.7134 seconds
+Peak Memory: 163.0 MB
+Correct: True
+
+[35/84] synthetic_1Mb/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 1.6423 seconds
+Peak Memory: 208.29 MB
+Correct: True
+
+[36/84] synthetic_1Mb/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 5.0879 seconds
+Peak Memory: 431.73 MB
+Correct: True
+
+[37/84] synthetic_1Mb/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 15.1058 seconds
+Peak Memory: 185.91 MB
+Correct: True
+
+[38/84] synthetic_1Mb/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.718 seconds
+Peak Memory: 163.12 MB
+Correct: True
+
+[39/84] synthetic_1Mb/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 1.8239 seconds
+Peak Memory: 208.13 MB
+Correct: True
+
+[40/84] synthetic_1Mb/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 5.0992 seconds
+Peak Memory: 430.3 MB
+Correct: True
+
+[41/84] synthetic_1Mb/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 14.3018 seconds
+Peak Memory: 185.93 MB
+Correct: True
+
+[42/84] synthetic_1Mb/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.594 seconds
+Peak Memory: 163.07 MB
+Correct: True
+
+[43/84] synthetic_1Mb/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 1.7262 seconds
+Peak Memory: 204.89 MB
+Correct: True
+
+[44/84] synthetic_1Mb/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 4.8971 seconds
+Peak Memory: 446.37 MB
+Correct: True
+
+[45/84] synthetic_1Mb/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 14.8281 seconds
+Peak Memory: 185.88 MB
+Correct: True
+
+[46/84] synthetic_1Mb/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.4752 seconds
+Peak Memory: 163.29 MB
+Correct: True
+
+[47/84] synthetic_1Mb/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 1.7973 seconds
+Peak Memory: 205.91 MB
+Correct: True
+
+[48/84] synthetic_1Mb/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 4.8968 seconds
+Peak Memory: 429.28 MB
+Correct: True
+
+[49/84] synthetic_1Mb/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 14.6597 seconds
+Peak Memory: 186.07 MB
+Correct: True
+
+[50/84] synthetic_1Mb/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.596 seconds
+Peak Memory: 163.11 MB
+Correct: True
+
+[51/84] synthetic_1Mb/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 1.6786 seconds
+Peak Memory: 207.54 MB
+Correct: True
+
+[52/84] synthetic_1Mb/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 4.9994 seconds
+Peak Memory: 433.66 MB
+Correct: True
+
+[53/84] synthetic_1Mb/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 15.1958 seconds
+Peak Memory: 185.98 MB
+Correct: True
+
+[54/84] synthetic_1Mb/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.2317 seconds
+Peak Memory: 163.14 MB
+Correct: True
+
+[55/84] synthetic_1Mb/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 1.7586 seconds
+Peak Memory: 206.36 MB
+Correct: True
+
+[56/84] synthetic_1Mb/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 4.9073 seconds
+Peak Memory: 433.96 MB
+Correct: True
+
+[57/84] synthetic_1Mb/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 12.664 seconds
+Peak Memory: 186.09 MB
+Correct: True
+
+[58/84] synthetic_1Mb/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 6.8756 seconds
+Peak Memory: 163.16 MB
+Correct: True
+
+[59/84] synthetic_1Mb/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 1.7656 seconds
+Peak Memory: 206.32 MB
+Correct: True
+
+[60/84] synthetic_1Mb/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 5.0627 seconds
+Peak Memory: 474.29 MB
+Correct: True
+
+[61/84] synthetic_1Mb/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 12.6123 seconds
+Peak Memory: 185.9 MB
+Correct: True
+
+[62/84] synthetic_1Mb/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 6.7812 seconds
+Peak Memory: 163.12 MB
+Correct: True
+
+[63/84] synthetic_1Mb/STR_1.fa sais Trial 1
+Status: success
+Runtime: 1.7463 seconds
+Peak Memory: 208.98 MB
+Correct: True
+
+[64/84] synthetic_1Mb/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 4.9332 seconds
+Peak Memory: 432.54 MB
+Correct: True
+
+[65/84] synthetic_1Mb/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 12.7501 seconds
+Peak Memory: 185.84 MB
+Correct: True
+
+[66/84] synthetic_1Mb/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 6.775 seconds
+Peak Memory: 163.11 MB
+Correct: True
+
+[67/84] synthetic_1Mb/STR_2.fa sais Trial 1
+Status: success
+Runtime: 1.7695 seconds
+Peak Memory: 207.77 MB
+Correct: True
+
+[68/84] synthetic_1Mb/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 4.9135 seconds
+Peak Memory: 435.49 MB
+Correct: True
+
+[69/84] synthetic_1Mb/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 12.844 seconds
+Peak Memory: 186.04 MB
+Correct: True
+
+[70/84] synthetic_1Mb/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 6.8059 seconds
+Peak Memory: 163.14 MB
+Correct: True
+
+[71/84] synthetic_1Mb/STR_3.fa sais Trial 1
+Status: success
+Runtime: 1.6379 seconds
+Peak Memory: 205.5 MB
+Correct: True
+
+[72/84] synthetic_1Mb/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 4.9363 seconds
+Peak Memory: 432.42 MB
+Correct: True
+
+[73/84] synthetic_1Mb/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 11.6832 seconds
+Peak Memory: 188.59 MB
+Correct: True
+
+[74/84] synthetic_1Mb/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.3703 seconds
+Peak Memory: 163.16 MB
+Correct: True
+
+[75/84] synthetic_1Mb/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 1.4641 seconds
+Peak Memory: 189.91 MB
+Correct: True
+
+[76/84] synthetic_1Mb/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 2.683 seconds
+Peak Memory: 266.92 MB
+Correct: True
+
+[77/84] synthetic_1Mb/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 11.7473 seconds
+Peak Memory: 188.51 MB
+Correct: True
+
+[78/84] synthetic_1Mb/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.3305 seconds
+Peak Memory: 163.06 MB
+Correct: True
+
+[79/84] synthetic_1Mb/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 1.3072 seconds
+Peak Memory: 187.99 MB
+Correct: True
+
+[80/84] synthetic_1Mb/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 3.2913 seconds
+Peak Memory: 339.26 MB
+Correct: True
+
+[81/84] synthetic_1Mb/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 11.2839 seconds
+Peak Memory: 188.59 MB
+Correct: True
+
+[82/84] synthetic_1Mb/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 7.3081 seconds
+Peak Memory: 162.98 MB
+Correct: True
+
+[83/84] synthetic_1Mb/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 1.4161 seconds
+Peak Memory: 188.79 MB
+Correct: True
+
+[84/84] synthetic_1Mb/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 3.2424 seconds
+Peak Memory: 328.28 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_1Mb.csv
+Finished experiments for 1Mb
+
+Running experiments for 2Mb
+Algorithms: manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 84
+[1/84] Controls/synthetic_control_2Mb_1.fa manber_myers Trial 1
+Status: success
+Runtime: 13.0355 seconds
+Peak Memory: 311.42 MB
+Correct: True
+
+[2/84] Controls/synthetic_control_2Mb_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 11.2017 seconds
+Peak Memory: 280.87 MB
+Correct: True
+
+[3/84] Controls/synthetic_control_2Mb_1.fa sais Trial 1
+Status: success
+Runtime: 3.6102 seconds
+Peak Memory: 362.84 MB
+Correct: True
+
+[4/84] Controls/synthetic_control_2Mb_1.fa pfp Trial 1
+Status: success
+Runtime: 10.9312 seconds
+Peak Memory: 831.01 MB
+Correct: True
+
+[5/84] Controls/synthetic_control_2Mb_2.fa manber_myers Trial 1
+Status: success
+Runtime: 13.4207 seconds
+Peak Memory: 311.23 MB
+Correct: True
+
+[6/84] Controls/synthetic_control_2Mb_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 11.0169 seconds
+Peak Memory: 281.13 MB
+Correct: True
+
+[7/84] Controls/synthetic_control_2Mb_2.fa sais Trial 1
+Status: success
+Runtime: 3.5162 seconds
+Peak Memory: 362.87 MB
+Correct: True
+
+[8/84] Controls/synthetic_control_2Mb_2.fa pfp Trial 1
+Status: success
+Runtime: 10.498 seconds
+Peak Memory: 832.74 MB
+Correct: True
+
+[9/84] Controls/synthetic_control_2Mb_3.fa manber_myers Trial 1
+Status: success
+Runtime: 13.4437 seconds
+Peak Memory: 311.49 MB
+Correct: True
+
+[10/84] Controls/synthetic_control_2Mb_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 11.0003 seconds
+Peak Memory: 280.96 MB
+Correct: True
+
+[11/84] Controls/synthetic_control_2Mb_3.fa sais Trial 1
+Status: success
+Runtime: 3.5543 seconds
+Peak Memory: 363.16 MB
+Correct: True
+
+[12/84] Controls/synthetic_control_2Mb_3.fa pfp Trial 1
+Status: success
+Runtime: 10.3603 seconds
+Peak Memory: 832.34 MB
+Correct: True
+
+[13/84] synthetic_2Mb/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 38.9192 seconds
+Peak Memory: 330.1 MB
+Correct: True
+
+[14/84] synthetic_2Mb/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 20.6879 seconds
+Peak Memory: 280.71 MB
+Correct: True
+
+[15/84] synthetic_2Mb/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 3.4822 seconds
+Peak Memory: 330.52 MB
+Correct: True
+
+[16/84] synthetic_2Mb/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 2.5754 seconds
+Peak Memory: 229.91 MB
+Correct: True
+
+[17/84] synthetic_2Mb/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 34.2706 seconds
+Peak Memory: 330.21 MB
+Correct: True
+
+[18/84] synthetic_2Mb/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 19.5189 seconds
+Peak Memory: 281.0 MB
+Correct: True
+
+[19/84] synthetic_2Mb/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 3.2939 seconds
+Peak Memory: 346.23 MB
+Correct: True
+
+[20/84] synthetic_2Mb/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 2.4683 seconds
+Peak Memory: 228.34 MB
+Correct: True
+
+[21/84] synthetic_2Mb/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 38.4819 seconds
+Peak Memory: 329.88 MB
+Correct: True
+
+[22/84] synthetic_2Mb/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 20.7547 seconds
+Peak Memory: 280.96 MB
+Correct: True
+
+[23/84] synthetic_2Mb/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 3.1905 seconds
+Peak Memory: 330.66 MB
+Correct: True
+
+[24/84] synthetic_2Mb/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 2.5337 seconds
+Peak Memory: 229.93 MB
+Correct: True
+
+[25/84] synthetic_2Mb/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 38.2628 seconds
+Peak Memory: 341.71 MB
+Correct: True
+
+[26/84] synthetic_2Mb/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 17.2775 seconds
+Peak Memory: 281.05 MB
+Correct: True
+
+[27/84] synthetic_2Mb/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 3.5996 seconds
+Peak Memory: 366.36 MB
+Correct: True
+
+[28/84] synthetic_2Mb/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 10.2838 seconds
+Peak Memory: 829.29 MB
+Correct: True
+
+[29/84] synthetic_2Mb/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 38.4475 seconds
+Peak Memory: 341.93 MB
+Correct: True
+
+[30/84] synthetic_2Mb/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 17.2016 seconds
+Peak Memory: 280.97 MB
+Correct: True
+
+[31/84] synthetic_2Mb/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 3.7474 seconds
+Peak Memory: 366.71 MB
+Correct: True
+
+[32/84] synthetic_2Mb/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 10.6082 seconds
+Peak Memory: 828.61 MB
+Correct: True
+
+[33/84] synthetic_2Mb/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 43.7095 seconds
+Peak Memory: 341.72 MB
+Correct: True
+
+[34/84] synthetic_2Mb/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 18.4092 seconds
+Peak Memory: 280.96 MB
+Correct: True
+
+[35/84] synthetic_2Mb/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 3.7099 seconds
+Peak Memory: 371.08 MB
+Correct: True
+
+[36/84] synthetic_2Mb/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 10.6813 seconds
+Peak Memory: 830.96 MB
+Correct: True
+
+[37/84] synthetic_2Mb/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 32.762 seconds
+Peak Memory: 326.43 MB
+Correct: True
+
+[38/84] synthetic_2Mb/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 16.1059 seconds
+Peak Memory: 280.93 MB
+Correct: True
+
+[39/84] synthetic_2Mb/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 3.7433 seconds
+Peak Memory: 370.39 MB
+Correct: True
+
+[40/84] synthetic_2Mb/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 10.3139 seconds
+Peak Memory: 851.32 MB
+Correct: True
+
+[41/84] synthetic_2Mb/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 32.1973 seconds
+Peak Memory: 326.76 MB
+Correct: True
+
+[42/84] synthetic_2Mb/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 16.0354 seconds
+Peak Memory: 280.84 MB
+Correct: True
+
+[43/84] synthetic_2Mb/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 3.749 seconds
+Peak Memory: 363.86 MB
+Correct: True
+
+[44/84] synthetic_2Mb/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 10.5295 seconds
+Peak Memory: 804.48 MB
+Correct: True
+
+[45/84] synthetic_2Mb/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 33.0453 seconds
+Peak Memory: 326.66 MB
+Correct: True
+
+[46/84] synthetic_2Mb/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 16.261 seconds
+Peak Memory: 280.9 MB
+Correct: True
+
+[47/84] synthetic_2Mb/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 3.7308 seconds
+Peak Memory: 370.14 MB
+Correct: True
+
+[48/84] synthetic_2Mb/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 10.5546 seconds
+Peak Memory: 822.25 MB
+Correct: True
+
+[49/84] synthetic_2Mb/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 33.1756 seconds
+Peak Memory: 326.55 MB
+Correct: True
+
+[50/84] synthetic_2Mb/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 15.8179 seconds
+Peak Memory: 280.76 MB
+Correct: True
+
+[51/84] synthetic_2Mb/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 3.5918 seconds
+Peak Memory: 366.09 MB
+Correct: True
+
+[52/84] synthetic_2Mb/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 10.5643 seconds
+Peak Memory: 830.05 MB
+Correct: True
+
+[53/84] synthetic_2Mb/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 33.4639 seconds
+Peak Memory: 326.39 MB
+Correct: True
+
+[54/84] synthetic_2Mb/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 16.1531 seconds
+Peak Memory: 280.77 MB
+Correct: True
+
+[55/84] synthetic_2Mb/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 3.6876 seconds
+Peak Memory: 366.14 MB
+Correct: True
+
+[56/84] synthetic_2Mb/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 10.5881 seconds
+Peak Memory: 830.09 MB
+Correct: True
+
+[57/84] synthetic_2Mb/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 33.321 seconds
+Peak Memory: 326.63 MB
+Correct: True
+
+[58/84] synthetic_2Mb/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 15.4716 seconds
+Peak Memory: 280.98 MB
+Correct: True
+
+[59/84] synthetic_2Mb/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 3.6422 seconds
+Peak Memory: 366.18 MB
+Correct: True
+
+[60/84] synthetic_2Mb/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 10.3808 seconds
+Peak Memory: 829.85 MB
+Correct: True
+
+[61/84] synthetic_2Mb/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 27.6193 seconds
+Peak Memory: 326.52 MB
+Correct: True
+
+[62/84] synthetic_2Mb/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.1626 seconds
+Peak Memory: 280.86 MB
+Correct: True
+
+[63/84] synthetic_2Mb/STR_1.fa sais Trial 1
+Status: success
+Runtime: 3.5948 seconds
+Peak Memory: 367.98 MB
+Correct: True
+
+[64/84] synthetic_2Mb/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 10.019 seconds
+Peak Memory: 837.76 MB
+Correct: True
+
+[65/84] synthetic_2Mb/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 27.4515 seconds
+Peak Memory: 326.51 MB
+Correct: True
+
+[66/84] synthetic_2Mb/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.311 seconds
+Peak Memory: 280.87 MB
+Correct: True
+
+[67/84] synthetic_2Mb/STR_2.fa sais Trial 1
+Status: success
+Runtime: 3.5285 seconds
+Peak Memory: 367.06 MB
+Correct: True
+
+[68/84] synthetic_2Mb/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 10.0871 seconds
+Peak Memory: 831.88 MB
+Correct: True
+
+[69/84] synthetic_2Mb/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 27.2377 seconds
+Peak Memory: 326.57 MB
+Correct: True
+
+[70/84] synthetic_2Mb/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.2523 seconds
+Peak Memory: 281.23 MB
+Correct: True
+
+[71/84] synthetic_2Mb/STR_3.fa sais Trial 1
+Status: success
+Runtime: 3.5061 seconds
+Peak Memory: 367.18 MB
+Correct: True
+
+[72/84] synthetic_2Mb/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 10.151 seconds
+Peak Memory: 832.85 MB
+Correct: True
+
+[73/84] synthetic_2Mb/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 24.7137 seconds
+Peak Memory: 331.0 MB
+Correct: True
+
+[74/84] synthetic_2Mb/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.9959 seconds
+Peak Memory: 280.78 MB
+Correct: True
+
+[75/84] synthetic_2Mb/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 2.9161 seconds
+Peak Memory: 345.5 MB
+Correct: True
+
+[76/84] synthetic_2Mb/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 5.3686 seconds
+Peak Memory: 449.21 MB
+Correct: True
+
+[77/84] synthetic_2Mb/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 25.2126 seconds
+Peak Memory: 331.0 MB
+Correct: True
+
+[78/84] synthetic_2Mb/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.961 seconds
+Peak Memory: 281.02 MB
+Correct: True
+
+[79/84] synthetic_2Mb/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 2.9211 seconds
+Peak Memory: 330.73 MB
+Correct: True
+
+[80/84] synthetic_2Mb/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 6.9478 seconds
+Peak Memory: 614.91 MB
+Correct: True
+
+[81/84] synthetic_2Mb/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 24.4078 seconds
+Peak Memory: 331.08 MB
+Correct: True
+
+[82/84] synthetic_2Mb/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 14.9545 seconds
+Peak Memory: 280.92 MB
+Correct: True
+
+[83/84] synthetic_2Mb/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 2.8791 seconds
+Peak Memory: 332.24 MB
+Correct: True
+
+[84/84] synthetic_2Mb/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 7.0243 seconds
+Peak Memory: 591.91 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_2Mb.csv
+Finished experiments for 2Mb
+
+Running experiments for 4Mb
+Algorithms: manber_myers larsson_sadakane sais pfp
+Number of datasets: 21
+Number of experiments: 84
+[1/84] Controls/synthetic_control_1.fa manber_myers Trial 1
+Status: success
+Runtime: 27.3439 seconds
+Peak Memory: 576.85 MB
+Correct: True
+
+[2/84] Controls/synthetic_control_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 23.7509 seconds
+Peak Memory: 516.1 MB
+Correct: True
+
+[3/84] Controls/synthetic_control_1.fa sais Trial 1
+Status: success
+Runtime: 7.0791 seconds
+Peak Memory: 678.46 MB
+Correct: True
+
+[4/84] Controls/synthetic_control_1.fa pfp Trial 1
+Status: success
+Runtime: 21.9522 seconds
+Peak Memory: 1515.68 MB
+Correct: True
+
+[5/84] Controls/synthetic_control_2.fa manber_myers Trial 1
+Status: success
+Runtime: 28.038 seconds
+Peak Memory: 576.93 MB
+Correct: True
+
+[6/84] Controls/synthetic_control_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 24.1131 seconds
+Peak Memory: 516.11 MB
+Correct: True
+
+[7/84] Controls/synthetic_control_2.fa sais Trial 1
+Status: success
+Runtime: 7.7134 seconds
+Peak Memory: 678.85 MB
+Correct: True
+
+[8/84] Controls/synthetic_control_2.fa pfp Trial 1
+Status: success
+Runtime: 22.5791 seconds
+Peak Memory: 1515.07 MB
+Correct: True
+
+[9/84] Controls/synthetic_control_3.fa manber_myers Trial 1
+Status: success
+Runtime: 28.2204 seconds
+Peak Memory: 576.86 MB
+Correct: True
+
+[10/84] Controls/synthetic_control_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 23.9011 seconds
+Peak Memory: 515.96 MB
+Correct: True
+
+[11/84] Controls/synthetic_control_3.fa sais Trial 1
+Status: success
+Runtime: 7.5667 seconds
+Peak Memory: 678.57 MB
+Correct: True
+
+[12/84] Controls/synthetic_control_3.fa pfp Trial 1
+Status: success
+Runtime: 22.7649 seconds
+Peak Memory: 1513.52 MB
+Correct: True
+
+[13/84] synthetic_4Mb/HAPLOTYPE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 85.4681 seconds
+Peak Memory: 620.77 MB
+Correct: True
+
+[14/84] synthetic_4Mb/HAPLOTYPE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 44.2778 seconds
+Peak Memory: 515.92 MB
+Correct: True
+
+[15/84] synthetic_4Mb/HAPLOTYPE_1.fa sais Trial 1
+Status: success
+Runtime: 6.7318 seconds
+Peak Memory: 647.88 MB
+Correct: True
+
+[16/84] synthetic_4Mb/HAPLOTYPE_1.fa pfp Trial 1
+Status: success
+Runtime: 5.464 seconds
+Peak Memory: 419.96 MB
+Correct: True
+
+[17/84] synthetic_4Mb/HAPLOTYPE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 85.9861 seconds
+Peak Memory: 620.05 MB
+Correct: True
+
+[18/84] synthetic_4Mb/HAPLOTYPE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 44.2612 seconds
+Peak Memory: 515.93 MB
+Correct: True
+
+[19/84] synthetic_4Mb/HAPLOTYPE_2.fa sais Trial 1
+Status: success
+Runtime: 6.7044 seconds
+Peak Memory: 648.04 MB
+Correct: True
+
+[20/84] synthetic_4Mb/HAPLOTYPE_2.fa pfp Trial 1
+Status: success
+Runtime: 5.464 seconds
+Peak Memory: 413.79 MB
+Correct: True
+
+[21/84] synthetic_4Mb/HAPLOTYPE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 76.22 seconds
+Peak Memory: 620.62 MB
+Correct: True
+
+[22/84] synthetic_4Mb/HAPLOTYPE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 42.381 seconds
+Peak Memory: 515.91 MB
+Correct: True
+
+[23/84] synthetic_4Mb/HAPLOTYPE_3.fa sais Trial 1
+Status: success
+Runtime: 6.712 seconds
+Peak Memory: 646.85 MB
+Correct: True
+
+[24/84] synthetic_4Mb/HAPLOTYPE_3.fa pfp Trial 1
+Status: success
+Runtime: 5.4168 seconds
+Peak Memory: 413.88 MB
+Correct: True
+
+[25/84] synthetic_4Mb/LINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 92.6977 seconds
+Peak Memory: 637.84 MB
+Correct: True
+
+[26/84] synthetic_4Mb/LINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 40.9706 seconds
+Peak Memory: 515.93 MB
+Correct: True
+
+[27/84] synthetic_4Mb/LINE_1.fa sais Trial 1
+Status: success
+Runtime: 8.1226 seconds
+Peak Memory: 687.33 MB
+Correct: True
+
+[28/84] synthetic_4Mb/LINE_1.fa pfp Trial 1
+Status: success
+Runtime: 23.4965 seconds
+Peak Memory: 1530.29 MB
+Correct: True
+
+[29/84] synthetic_4Mb/LINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 104.1992 seconds
+Peak Memory: 638.05 MB
+Correct: True
+
+[30/84] synthetic_4Mb/LINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 42.9838 seconds
+Peak Memory: 515.81 MB
+Correct: True
+
+[31/84] synthetic_4Mb/LINE_2.fa sais Trial 1
+Status: success
+Runtime: 7.9825 seconds
+Peak Memory: 687.91 MB
+Correct: True
+
+[32/84] synthetic_4Mb/LINE_2.fa pfp Trial 1
+Status: success
+Runtime: 22.6548 seconds
+Peak Memory: 1530.38 MB
+Correct: True
+
+[33/84] synthetic_4Mb/LINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 92.6752 seconds
+Peak Memory: 637.76 MB
+Correct: True
+
+[34/84] synthetic_4Mb/LINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 39.584 seconds
+Peak Memory: 515.65 MB
+Correct: True
+
+[35/84] synthetic_4Mb/LINE_3.fa sais Trial 1
+Status: success
+Runtime: 7.873 seconds
+Peak Memory: 689.79 MB
+Correct: True
+
+[36/84] synthetic_4Mb/LINE_3.fa pfp Trial 1
+Status: success
+Runtime: 23.0001 seconds
+Peak Memory: 1528.07 MB
+Correct: True
+
+[37/84] synthetic_4Mb/SEGDUP_1.fa manber_myers Trial 1
+Status: success
+Runtime: 69.5079 seconds
+Peak Memory: 607.28 MB
+Correct: True
+
+[38/84] synthetic_4Mb/SEGDUP_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 34.5776 seconds
+Peak Memory: 515.8 MB
+Correct: True
+
+[39/84] synthetic_4Mb/SEGDUP_1.fa sais Trial 1
+Status: success
+Runtime: 7.8362 seconds
+Peak Memory: 685.9 MB
+Correct: True
+
+[40/84] synthetic_4Mb/SEGDUP_1.fa pfp Trial 1
+Status: success
+Runtime: 22.5905 seconds
+Peak Memory: 1516.47 MB
+Correct: True
+
+[41/84] synthetic_4Mb/SEGDUP_2.fa manber_myers Trial 1
+Status: success
+Runtime: 69.4553 seconds
+Peak Memory: 606.98 MB
+Correct: True
+
+[42/84] synthetic_4Mb/SEGDUP_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 35.1244 seconds
+Peak Memory: 515.84 MB
+Correct: True
+
+[43/84] synthetic_4Mb/SEGDUP_2.fa sais Trial 1
+Status: success
+Runtime: 7.9068 seconds
+Peak Memory: 684.26 MB
+Correct: True
+
+[44/84] synthetic_4Mb/SEGDUP_2.fa pfp Trial 1
+Status: success
+Runtime: 22.624 seconds
+Peak Memory: 1476.91 MB
+Correct: True
+
+[45/84] synthetic_4Mb/SEGDUP_3.fa manber_myers Trial 1
+Status: success
+Runtime: 69.5071 seconds
+Peak Memory: 607.23 MB
+Correct: True
+
+[46/84] synthetic_4Mb/SEGDUP_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 35.0655 seconds
+Peak Memory: 515.87 MB
+Correct: True
+
+[47/84] synthetic_4Mb/SEGDUP_3.fa sais Trial 1
+Status: success
+Runtime: 7.881 seconds
+Peak Memory: 687.74 MB
+Correct: True
+
+[48/84] synthetic_4Mb/SEGDUP_3.fa pfp Trial 1
+Status: success
+Runtime: 22.8017 seconds
+Peak Memory: 1513.72 MB
+Correct: True
+
+[49/84] synthetic_4Mb/SINE_1.fa manber_myers Trial 1
+Status: success
+Runtime: 70.8173 seconds
+Peak Memory: 607.24 MB
+Correct: True
+
+[50/84] synthetic_4Mb/SINE_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 34.5668 seconds
+Peak Memory: 515.97 MB
+Correct: True
+
+[51/84] synthetic_4Mb/SINE_1.fa sais Trial 1
+Status: success
+Runtime: 8.0541 seconds
+Peak Memory: 689.99 MB
+Correct: True
+
+[52/84] synthetic_4Mb/SINE_1.fa pfp Trial 1
+Status: success
+Runtime: 22.9076 seconds
+Peak Memory: 1496.44 MB
+Correct: True
+
+[53/84] synthetic_4Mb/SINE_2.fa manber_myers Trial 1
+Status: success
+Runtime: 70.144 seconds
+Peak Memory: 607.32 MB
+Correct: True
+
+[54/84] synthetic_4Mb/SINE_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 33.8884 seconds
+Peak Memory: 515.83 MB
+Correct: True
+
+[55/84] synthetic_4Mb/SINE_2.fa sais Trial 1
+Status: success
+Runtime: 7.7139 seconds
+Peak Memory: 689.78 MB
+Correct: True
+
+[56/84] synthetic_4Mb/SINE_2.fa pfp Trial 1
+Status: success
+Runtime: 22.1431 seconds
+Peak Memory: 1531.05 MB
+Correct: True
+
+[57/84] synthetic_4Mb/SINE_3.fa manber_myers Trial 1
+Status: success
+Runtime: 70.0939 seconds
+Peak Memory: 607.46 MB
+Correct: True
+
+[58/84] synthetic_4Mb/SINE_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 33.9631 seconds
+Peak Memory: 515.95 MB
+Correct: True
+
+[59/84] synthetic_4Mb/SINE_3.fa sais Trial 1
+Status: success
+Runtime: 7.4381 seconds
+Peak Memory: 687.06 MB
+Correct: True
+
+[60/84] synthetic_4Mb/SINE_3.fa pfp Trial 1
+Status: success
+Runtime: 22.3034 seconds
+Peak Memory: 1495.12 MB
+Correct: True
+
+[61/84] synthetic_4Mb/STR_1.fa manber_myers Trial 1
+Status: success
+Runtime: 59.2235 seconds
+Peak Memory: 607.67 MB
+Correct: True
+
+[62/84] synthetic_4Mb/STR_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 31.0906 seconds
+Peak Memory: 516.31 MB
+Correct: True
+
+[63/84] synthetic_4Mb/STR_1.fa sais Trial 1
+Status: success
+Runtime: 7.3604 seconds
+Peak Memory: 697.89 MB
+Correct: True
+
+[64/84] synthetic_4Mb/STR_1.fa pfp Trial 1
+Status: success
+Runtime: 21.9272 seconds
+Peak Memory: 1507.37 MB
+Correct: True
+
+[65/84] synthetic_4Mb/STR_2.fa manber_myers Trial 1
+Status: success
+Runtime: 59.0809 seconds
+Peak Memory: 607.74 MB
+Correct: True
+
+[66/84] synthetic_4Mb/STR_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 30.9667 seconds
+Peak Memory: 516.4 MB
+Correct: True
+
+[67/84] synthetic_4Mb/STR_2.fa sais Trial 1
+Status: success
+Runtime: 7.6045 seconds
+Peak Memory: 689.94 MB
+Correct: True
+
+[68/84] synthetic_4Mb/STR_2.fa pfp Trial 1
+Status: success
+Runtime: 22.0102 seconds
+Peak Memory: 1506.93 MB
+Correct: True
+
+[69/84] synthetic_4Mb/STR_3.fa manber_myers Trial 1
+Status: success
+Runtime: 58.9572 seconds
+Peak Memory: 607.77 MB
+Correct: True
+
+[70/84] synthetic_4Mb/STR_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 31.1745 seconds
+Peak Memory: 516.52 MB
+Correct: True
+
+[71/84] synthetic_4Mb/STR_3.fa sais Trial 1
+Status: success
+Runtime: 7.5094 seconds
+Peak Memory: 689.95 MB
+Correct: True
+
+[72/84] synthetic_4Mb/STR_3.fa pfp Trial 1
+Status: success
+Runtime: 21.9697 seconds
+Peak Memory: 1504.98 MB
+Correct: True
+
+[73/84] synthetic_4Mb/TANDEM_1.fa manber_myers Trial 1
+Status: success
+Runtime: 53.974 seconds
+Peak Memory: 576.38 MB
+Correct: True
+
+[74/84] synthetic_4Mb/TANDEM_1.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 32.1486 seconds
+Peak Memory: 515.94 MB
+Correct: True
+
+[75/84] synthetic_4Mb/TANDEM_1.fa sais Trial 1
+Status: success
+Runtime: 5.9655 seconds
+Peak Memory: 619.32 MB
+Correct: True
+
+[76/84] synthetic_4Mb/TANDEM_1.fa pfp Trial 1
+Status: success
+Runtime: 10.3684 seconds
+Peak Memory: 753.14 MB
+Correct: True
+
+[77/84] synthetic_4Mb/TANDEM_2.fa manber_myers Trial 1
+Status: success
+Runtime: 54.1098 seconds
+Peak Memory: 576.39 MB
+Correct: True
+
+[78/84] synthetic_4Mb/TANDEM_2.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 32.7005 seconds
+Peak Memory: 515.89 MB
+Correct: True
+
+[79/84] synthetic_4Mb/TANDEM_2.fa sais Trial 1
+Status: success
+Runtime: 5.9702 seconds
+Peak Memory: 614.5 MB
+Correct: True
+
+[80/84] synthetic_4Mb/TANDEM_2.fa pfp Trial 1
+Status: success
+Runtime: 14.0226 seconds
+Peak Memory: 1060.39 MB
+Correct: True
+
+[81/84] synthetic_4Mb/TANDEM_3.fa manber_myers Trial 1
+Status: success
+Runtime: 53.525 seconds
+Peak Memory: 576.53 MB
+Correct: True
+
+[82/84] synthetic_4Mb/TANDEM_3.fa larsson_sadakane Trial 1
+Status: success
+Runtime: 32.362 seconds
+Peak Memory: 515.92 MB
+Correct: True
+
+[83/84] synthetic_4Mb/TANDEM_3.fa sais Trial 1
+Status: success
+Runtime: 6.0573 seconds
+Peak Memory: 611.65 MB
+Correct: True
+
+[84/84] synthetic_4Mb/TANDEM_3.fa pfp Trial 1
+Status: success
+Runtime: 13.5572 seconds
+Peak Memory: 910.43 MB
+Correct: True
+
+Finished all experiments
+Results saved to results/benchmark_4Mb.csv
+Finished experiments for 4Mb
+Summarizing results
+Loading: results/benchmark_1kb.csv
+Loading: results/benchmark_10kb.csv
+Loading: results/benchmark_50kb.csv
+Loading: results/benchmark_100kb.csv
+Loading: results/benchmark_1Mb.csv
+Loading: results/benchmark_2Mb.csv
+Loading: results/benchmark_4Mb.csv
+Saved combined results and summaries
+Finished all experiments: Thu Dec 10 21:01:53 EST 2026

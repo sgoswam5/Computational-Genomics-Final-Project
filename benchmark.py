@@ -13,7 +13,9 @@ from pathlib import Path
 ALGORITHMS = [
     "naive",
     "manber_myers",
-    "larsson_sadakane"
+    "larsson_sadakane",
+    "sais",
+    "pfp"
 ]
 
 
@@ -32,9 +34,16 @@ def get_algorithm(name):
         from larsson_sadakane import suffix_array_larsson_sadakane
         return suffix_array_larsson_sadakane
 
+    elif name == "sais":
+        from sa_is import suffix_array_sais
+        return suffix_array_sais
+
+    elif name == "pfp":
+        from pfp import suffix_array_pfp
+        return suffix_array_pfp
+
     else:
         raise ValueError(f"Unknown algorithm: {name}")
-
 
 def get_memory():
 

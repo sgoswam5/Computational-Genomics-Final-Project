@@ -4,7 +4,8 @@ import random
 from naive import suffix_array_naive
 from manber_myers import suffix_array_manber_myers
 from larsson_sadakane import suffix_array_larsson_sadakane
-
+from sa_is import suffix_array_sais
+from pfp import suffix_array_pfp
 
 def main():
 
@@ -12,9 +13,10 @@ def main():
     algorithms = {
         "Naive": suffix_array_naive,
         "Manber-Myers": suffix_array_manber_myers,
-        "Larsson-Sadakane": suffix_array_larsson_sadakane
+        "Larsson-Sadakane": suffix_array_larsson_sadakane,
+        "SA-IS": suffix_array_sais,
+        "PFP": suffix_array_pfp
     }
-
     #test different types of sequences
     sequences = [
         "",

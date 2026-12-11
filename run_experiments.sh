@@ -1,162 +1,100 @@
 
 #!/bin/bash
 
-#set up the experiment environment
 set -e
 set -o pipefail
 
 cd "$(dirname "$0")"
 
-#use a single thread
+#use a single thread for all experiments
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 
-#create output directories
-mkdir -p results
+#set the number of trials for each experiment
+trials=1
+
+#create directories for the results
 mkdir -p results/logs
 
-#save all terminal output to a text file
-exec > >(tee -a results/logs/experiments.txt) 2>&1
+#save terminal output to a text file
+exec > >(tee -a results/logs/experiments_all.txt) 2>&1
 
-echo "========================================"
-echo "Computational Genomics Experiments"
-echo "Started: $(date)"
-echo "========================================"
+echo "Starting experiments: $(date)"
 
-#record system information
-echo "System information:"
+#save system information
 uname -a
 lscpu
 free -h
 python --version
-
-#record installed packages
 python -m pip freeze > results/environment.txt
 
-#validate the constructors
-echo ""
-echo "Running correctness tests"
+#test the correctness of the algorithms
+echo "Testing algorithms"
 python test_algorithms.py
 
-#generate smaller datasets
-echo ""
+#generate the smaller datasets
 echo "Generating small datasets"
 python generate_small_datasets.py
 
-#experiment 0: preliminary pipeline test
-echo ""
-echo "========================================"
-echo "Experiment 0: Preliminary Test"
-echo "========================================"
+#run a preliminary experiment
+echo "Running preliminary experiment"
 
 python -u benchmark.py \
-    --algorithms naive manber_myers larsson_sadakane \
+    --algorithms manber_myers larsson_sadakane sais pfp \
     --sizes 1000000 \
     --limit 1 \
     --trials 1 \
     --timeout 300 \
     --output results/preliminary.csv
 
-#experiment 1: all algorithms on 1kb sequences
-echo ""
-echo "========================================"
-echo "Experiment 1: 1kb Sequences"
-echo "========================================"
+#check that the preliminary experiments were successful
+python - <<'PY'
+import pandas as pd
 
-python -u benchmark.py \
-    --algorithms naive manber_myers larsson_sadakane \
-    --sizes 1000 \
-    --trials 1 \
-    --timeout 120 \
-    --output results/benchmark_1kb.csv
+df = pd.read_csv("results/preliminary.csv")
 
-#experiment 2: all algorithms on 10kb sequences
-echo ""
-echo "========================================"
-echo "Experiment 2: 10kb Sequences"
-echo "========================================"
+if len(df) != 4 or not df["Status"].eq("success").all():
+    raise SystemExit("Preliminary experiment failed")
+PY
 
-python -u benchmark.py \
-    --algorithms naive manber_myers larsson_sadakane \
-    --sizes 10000 \
-    --trials 1 \
-    --timeout 120 \
-    --output results/benchmark_10kb.csv
+#sequence lengths to test
+sizes=(1000 10000 50000 100000 1000000 2000000 4000000)
+labels=(1kb 10kb 50kb 100kb 1Mb 2Mb 4Mb)
 
-#experiment 3: all algorithms on 50kb sequences
-echo ""
-echo "========================================"
-echo "Experiment 3: 50kb Sequences"
-echo "========================================"
+#run the experiments for each sequence length
+for i in "${!sizes[@]}"; do
 
-python -u benchmark.py \
-    --algorithms naive manber_myers larsson_sadakane \
-    --sizes 50000 \
-    --trials 1 \
-    --timeout 120 \
-    --output results/benchmark_50kb.csv
+    size=${sizes[$i]}
+    label=${labels[$i]}
 
-#experiment 4: all algorithms on 100kb sequences
-echo ""
-echo "========================================"
-echo "Experiment 4: 100kb Sequences"
-echo "========================================"
+    #only run naive on the smaller datasets
+    if [ "$size" -le 100000 ]; then
+        algorithms=(naive manber_myers larsson_sadakane sais pfp)
+        timeout=120
+    else
+        algorithms=(manber_myers larsson_sadakane sais pfp)
+        timeout=300
+    fi
 
-python -u benchmark.py \
-    --algorithms naive manber_myers larsson_sadakane \
-    --sizes 100000 \
-    --trials 1 \
-    --timeout 120 \
-    --output results/benchmark_100kb.csv
+    echo ""
+    echo "Running experiments for $label"
+    echo "Algorithms: ${algorithms[*]}"
 
-#experiment 5: 1Mb sequences
-echo ""
-echo "========================================"
-echo "Experiment 5: 1Mb Sequences"
-echo "========================================"
+    #run each algorithm on the datasets of the current size
+    python -u benchmark.py \
+        --algorithms "${algorithms[@]}" \
+        --sizes "$size" \
+        --trials "$trials" \
+        --timeout "$timeout" \
+        --output "results/benchmark_${label}.csv"
 
-python -u benchmark.py \
-    --algorithms manber_myers larsson_sadakane \
-    --sizes 1000000 \
-    --trials 1 \
-    --timeout 300 \
-    --output results/benchmark_1Mb.csv
+    echo "Finished experiments for $label"
 
-#experiment 6: 2Mb sequences
-echo ""
-echo "========================================"
-echo "Experiment 6: 2Mb Sequences"
-echo "========================================"
+done
 
-python -u benchmark.py \
-    --algorithms manber_myers larsson_sadakane \
-    --sizes 2000000 \
-    --trials 1 \
-    --timeout 300 \
-    --output results/benchmark_2Mb.csv
-
-#experiment 7: 4Mb sequences
-echo ""
-echo "========================================"
-echo "Experiment 7: 4Mb Sequences"
-echo "========================================"
-
-python -u benchmark.py \
-    --algorithms manber_myers larsson_sadakane \
-    --sizes 4000000 \
-    --trials 1 \
-    --timeout 300 \
-    --output results/benchmark_4Mb.csv
-
-#combine the experiment results
-echo ""
-echo "Combining experiment results"
-
+#combine and summarize the results
+echo "Summarizing results"
 python summarize_results.py
 
-echo ""
-echo "========================================"
-echo "All experiments finished"
-echo "Finished: $(date)"
-echo "========================================"
+echo "Finished all experiments: $(date)"
