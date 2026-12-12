@@ -70,6 +70,20 @@ We benchmarked 147 inputs and recorded 672 successful runs. The runner writes th
 | [`results/metrics_summary.csv`](results/metrics_summary.csv) | LCP and BWT statistics, with one row per dataset |
 | [`results/benchmark_results_charts.xlsx`](results/benchmark_results_charts.xlsx) | The saved chart workbook |
 
+## Reproducing the report tables and figures in Excel
+
+We used the CSVs in `results/` for the synthetic benchmarks and `results/real/` for CHM13. The [submission README](submission/README.md) gives the commands to generate both sets.
+
+1. Open `benchmark_summary.csv` in Excel. For the overall runtime and peak-memory plots, average the class means for each algorithm at each sequence length.
+2. For the 4 Mb performance tables, filter `benchmark_summary.csv` to 4,000,000 bases and keep the values by repeat class and algorithm. Use `slowdown_summary.csv` for the runtime ratios relative to the synthetic random controls.
+3. For the 4 Mb LCP and BWT table, filter `metrics_summary.csv` to 4,000,000 bases. Average the per-input mean LCP, maximum LCP, BWT run count, and runs per base within each class.
+
+The saved charts are in the [synthetic workbook](results/benchmark_results_charts.xlsx) and the [CHM13 workbook](results/real/benchmark_results_charts.xlsx).
+
+## AI usage
+
+We used OpenAI Codex to extract and organize raw benchmark results into tables and to help create and format the Excel worksheets and charts. We also used it to help write and revise the Bash benchmark runners and the Python script that creates the summary CSVs. It assisted with code-comment edits and suggested wording for parts of the report.
+
 ## Where to find the code
 
 | Part of the project | Source files |

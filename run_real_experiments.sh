@@ -1,5 +1,6 @@
 #!/bin/bash
 
+#we used AI to help write and revise this benchmark launcher
 set -e
 
 #run from the project root so the default paths work

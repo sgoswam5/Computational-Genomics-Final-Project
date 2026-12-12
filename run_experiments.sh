@@ -1,6 +1,7 @@
 
 #!/bin/bash
 
+#we used AI to help write and revise this benchmark launcher
 set -e
 set -o pipefail
 

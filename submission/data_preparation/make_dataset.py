@@ -52,7 +52,6 @@ def load_generator(path):
     spec.loader.exec_module(mod)
     return mod
 
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--length", type=float, default=1e6, help="sequence length in bp (default 1e6)")

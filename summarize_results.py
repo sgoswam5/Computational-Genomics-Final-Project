@@ -1,3 +1,4 @@
+#we used AI to help write and revise the code that builds the summary tables
 import argparse
 from pathlib import Path
 

@@ -7,15 +7,16 @@ from compute_metrics import save_metrics
 
 
 def main():
+    #read the manifest and output options
     parser = argparse.ArgumentParser(description="Benchmark the CHM13 windows in a dataset manifest")
     parser.add_argument("--manifest", type=Path, default=Path("Datasets/Real/data/manifest.tsv"))
     parser.add_argument("--output", type=Path, default=Path("results/benchmark_real_chm13.csv"))
     args = parser.parse_args()
 
-    #read the windows listed by the dataset generator
     if not args.manifest.is_file():
         parser.error(f"manifest not found: {args.manifest}. Run Datasets/Real/build_report_data.py first")
 
+    #read the windows listed by the dataset generator
     with args.manifest.open(newline="", encoding="utf-8") as file:
         windows = list(csv.DictReader(file, delimiter="\t"))
 
@@ -26,9 +27,11 @@ def main():
     algorithms = ("manber_myers", "larsson_sadakane", "sais", "pfp")
     results = []
 
-    #run each algorithm on each window
+    #run all four algorithms on each window in the manifest
     for window in windows:
+        #find the FASTA path relative to the manifest
         path = args.manifest.parent / window["file"]
+
         for algorithm in algorithms:
             result = run_experiment(path, algorithm, timeout=300)
 
@@ -46,7 +49,7 @@ def main():
                 **result,
             })
 
-            #write results after each run so completed runs are saved
+            #save the results after each run
             save_metrics(results, args.output)
             print(f"{path} {algorithm}: {result['Status']}", flush=True)
 

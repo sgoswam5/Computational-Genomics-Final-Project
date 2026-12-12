@@ -1,5 +1,6 @@
 #!/bin/bash
 
+#we used AI to help write and revise this benchmark bash script
 set -e
 set -o pipefail
 

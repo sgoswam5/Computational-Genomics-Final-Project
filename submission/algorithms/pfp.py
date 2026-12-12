@@ -3,8 +3,7 @@ from algorithms.sa_is import sa_is
 
 
 def parse_string(data, window, modulus):
-    #add a leading sentinel to represent the sentinel rotation
-    #add padding at the end to close the last phrase
+    #add a sentinel at the start and pad the end to close the last phrase
     string = "$" + data
     padded = string + "$" * window
 
@@ -23,14 +22,13 @@ def parse_string(data, window, modulus):
     start = 0
 
     for pos in range(1, len(string) + 1):
-        #update the hash as one character leaves the window and another enters
+        #remove the old character from the hash and add the new one
         fingerprint -= ord(padded[pos - 1]) * factor
         fingerprint = (
             fingerprint * base + ord(padded[pos + window - 1])
         ) % prime
 
-        #check the hash for windows that fit before the trailing padding
-        #always trigger at the start of the trailing padding
+        #look for a trigger before the padding and always mark the final boundary
         window_fits = pos + window <= len(string)
 
         if (
@@ -40,6 +38,7 @@ def parse_string(data, window, modulus):
             #include the trigger window so adjacent phrases overlap
             phrase = padded[start:pos + window]
 
+            #store each distinct phrase once and reuse its ID
             if phrase not in phrase_ids:
                 phrase_ids[phrase] = len(dictionary)
                 dictionary.append(phrase)
@@ -51,15 +50,15 @@ def parse_string(data, window, modulus):
 
 
 def build_lcp(string, SA):
-    #store the common prefix length of adjacent suffixes in sorted order
-    #LCP[i] compares the suffixes at SA[i - 1] and SA[i]
+    #lcp[i] stores the shared prefix length for the suffixes at SA[i - 1] and SA[i]
     n = len(string)
     ranks = [0] * n
 
+    #look up each suffix's rank from its starting position
     for rank, pos in enumerate(SA):
         ranks[pos] = rank
 
-    LCP = [0] * n
+    lcp = [0] * n
     length = 0
 
     for pos in range(n):
@@ -71,14 +70,19 @@ def build_lcp(string, SA):
 
         previous = SA[rank - 1]
 
-        while (pos + length < n and previous + length < n
-               and string[pos + length] == string[previous + length]):
+        #extend the match while both suffixes have the same next character
+        while (
+            pos + length < n and previous + length < n
+            and string[pos + length] == string[previous + length]
+        ):
             length += 1
 
-        LCP[rank] = length
+        lcp[rank] = length
+
+        #moving one position right can reuse the match after its first character
         length = max(0, length - 1)
 
-    return LCP
+    return lcp
 
 
 def sort_dictionary(dictionary, window):
@@ -100,14 +104,14 @@ def sort_dictionary(dictionary, window):
 
     string.append(0)
 
-    SA = sa_is(string, range(7))
-    LCP = build_lcp(string, SA)
+    sa = sa_is(string, range(7))
+    lcp = build_lcp(string, sa)
 
-    #rank whole phrases by the order of their starting positions in SA
+    #assign phrase ranks by the order of their starts in the suffix array
     phrase_names = {}
     ordered_dictionary = [""]
 
-    for pos in SA:
+    for pos in sa:
         if pos in suffixes:
             phrase_id, offset = suffixes[pos]
 
@@ -121,10 +125,10 @@ def sort_dictionary(dictionary, window):
     previous_length = 0
     common_prefix = len(string)
 
-    for rank, pos in enumerate(SA):
+    for rank, pos in enumerate(sa):
         #use the smallest LCP since the last selected suffix
         #this gives the common prefix length between the selected suffixes
-        common_prefix = min(common_prefix, LCP[rank])
+        common_prefix = min(common_prefix, lcp[rank])
 
         if pos not in suffixes:
             continue
@@ -149,12 +153,12 @@ def sort_dictionary(dictionary, window):
 
 def sort_parse(parse, number_of_phrases):
     #add sentinel 0 and sort the suffixes of the integer parse
-    SA = sa_is(parse + [0], range(number_of_phrases + 1))
+    sa = sa_is(parse + [0], range(number_of_phrases + 1))
 
     ranks = [0] * (len(parse) + 1)
     occurrences = [[] for _ in range(number_of_phrases + 1)]
 
-    for rank, pos in enumerate(SA):
+    for rank, pos in enumerate(sa):
         ranks[pos] = rank
 
         #order each phrase occurrence by the parse suffix that follows it
@@ -192,7 +196,7 @@ def pfp_sa(data, window=10, modulus=100):
         #advance by the phrase length minus the overlap
         start += len(dictionary[phrase_id]) - window
 
-    SA = []
+    sa = []
 
     #go through the dictionary suffix groups in lexicographic order
     for group in groups:
@@ -204,16 +208,13 @@ def pfp_sa(data, window=10, modulus=100):
                 pos = phrase_starts[occurrence] + offset
 
                 #shift the position back by one and move the sentinel to the end
-                SA.append(len(data) if pos == 0 else pos - 1)
+                sa.append(len(data) if pos == 0 else pos - 1)
 
         else:
             #merge occurrences that share a dictionary suffix
             #use the rank of the following parse suffix to break ties
             offsets = dict(group)
-            occurrence_lists = [
-                occurrences[phrase_id]
-                for phrase_id, _ in group
-            ]
+            occurrence_lists = [occurrences[phrase_id] for phrase_id, _ in group]
 
             for occurrence in merge(
                 *occurrence_lists,
@@ -222,9 +223,9 @@ def pfp_sa(data, window=10, modulus=100):
                 offset = offsets[parse[occurrence]]
                 pos = phrase_starts[occurrence] + offset
 
-                SA.append(len(data) if pos == 0 else pos - 1)
+                sa.append(len(data) if pos == 0 else pos - 1)
 
-    return SA
+    return sa
 
 
 def suffix_array_pfp(sequence):

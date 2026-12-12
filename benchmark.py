@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 
-#names of algorithms to benchmark
+#list of suffix array constructors
 ALGORITHMS = [
     "naive",
     "manber_myers",
@@ -20,7 +20,6 @@ ALGORITHMS = [
 
 
 def get_algorithm(name):
-
     #import the selected constructor
     if name == "naive":
         from naive import suffix_array_naive
@@ -45,14 +44,13 @@ def get_algorithm(name):
     else:
         raise ValueError(f"Unknown algorithm: {name}")
 
-def get_memory():
 
-    #get peak memory usage in MB (Linux/WSL)
+def get_memory():
+    #get the process peak memory in MiB on Linux
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 
 
 def run_constructor(path, algorithm_name):
-
     import numpy as np
     from pydivsufsort import divsufsort
 
@@ -65,24 +63,23 @@ def run_constructor(path, algorithm_name):
     #read the DNA sequence
     sequence = read_sequence(path)
 
-    #get the information about the dataset
+    #record the dataset information and algorithm name
     result = get_metadata(path, sequence)
-
     result["Algorithm"] = algorithm_name
 
-    #get the selected constructor
+    #choose the suffix array constructor
     algorithm = get_algorithm(algorithm_name)
 
     #get memory usage before construction
     memory_before = get_memory()
 
-    #start recording the runtime
+    #start the timer before calling the constructor
     start_time = time.perf_counter()
 
     #construct the suffix array
     sa = algorithm(sequence)
 
-    #stop recording the runtime
+    #stop the timer after the constructor returns
     end_time = time.perf_counter()
 
     #get peak memory usage after construction
@@ -92,14 +89,12 @@ def run_constructor(path, algorithm_name):
     result["Runtime"] = end_time - start_time
     result["Peak_Memory_MB"] = memory_after
     result["Memory_Before_MB"] = memory_before
-    result["Memory_Increase_MB"] = max(
-        0, memory_after - memory_before
-    )
+    result["Memory_Increase_MB"] = max(0, memory_after - memory_before)
 
-    #convert the suffix array to numpy array
+    #convert the suffix array to a numpy array
     sa = np.asarray(sa, dtype=np.int32)
 
-    #construct reference suffix array for validation
+    #build a reference suffix array for the same sequence
     seq_bytes = np.frombuffer(
         sequence.encode("ascii"), dtype=np.uint8
     ).copy()
@@ -112,10 +107,8 @@ def run_constructor(path, algorithm_name):
     result["Correct"] = bool(correct)
 
     if correct:
-
-        #calculate LCP and BWT metrics
+        #calculate LCP and BWT metrics when the arrays match
         metrics = compute_metrics(sequence, sa)
-
         result.update(metrics)
         result["Status"] = "success"
 
@@ -126,7 +119,6 @@ def run_constructor(path, algorithm_name):
 
 
 def run_experiment(path, algorithm, timeout):
-
     #run each constructor in a separate process
     command = [
         sys.executable,
@@ -141,7 +133,6 @@ def run_experiment(path, algorithm, timeout):
     env["OMP_NUM_THREADS"] = "1"
 
     try:
-
         process = subprocess.run(
             command,
             capture_output=True,
@@ -152,7 +143,6 @@ def run_experiment(path, algorithm, timeout):
 
         #check whether the process completed successfully
         if process.returncode != 0:
-
             return {
                 "Dataset": str(path),
                 "Algorithm": algorithm,
@@ -164,7 +154,6 @@ def run_experiment(path, algorithm, timeout):
         return json.loads(process.stdout.strip().splitlines()[-1])
 
     except subprocess.TimeoutExpired:
-
         #record timeouts without stopping other experiments
         return {
             "Dataset": str(path),
@@ -175,9 +164,8 @@ def run_experiment(path, algorithm, timeout):
 
 
 def main():
-
+    #read the command line options
     parser = argparse.ArgumentParser()
-
     parser.add_argument("--worker", action="store_true")
     parser.add_argument("--file", type=str)
     parser.add_argument("--algorithm", type=str)
@@ -196,43 +184,21 @@ def main():
         default=[1000000, 2000000, 4000000]
     )
 
-    parser.add_argument(
-        "--timeout",
-        type=int,
-        default=300
-    )
+    parser.add_argument("--timeout", type=int, default=300)
 
-    parser.add_argument(
-        "--trials",
-        type=int,
-        default=1
-    )
+    parser.add_argument("--trials", type=int, default=1)
 
-    parser.add_argument(
-        "--output",
-        default="data/benchmark_results.csv"
-    )
+    parser.add_argument("--output", default="data/benchmark_results.csv")
 
-    parser.add_argument(
-        "--naive-max",
-        type=int,
-        default=100000
-    )
+    parser.add_argument("--naive-max", type=int, default=100000)
 
-    parser.add_argument(
-        "--limit",
-        type=int,
-        default=None
-    )
+    parser.add_argument("--limit", type=int, default=None)
 
     args = parser.parse_args()
 
-    #worker process runs one constructor on one sequence
+    #run a single constructor and send its results back to the parent process
     if args.worker:
-
-        result = run_constructor(
-            Path(args.file), args.algorithm
-        )
+        result = run_constructor(Path(args.file), args.algorithm)
 
         print(json.dumps(result))
         return
@@ -247,26 +213,17 @@ def main():
     controls_dir = Path("Datasets/Controls")
     experimental_dir = Path("Datasets/Experimental/data")
 
-    #find all fasta files
-    control_files = sorted(
-        controls_dir.rglob("*.fa")
-    )
-
-    experimental_files = sorted(
-        experimental_dir.rglob("*.fa")
-    )
-
+    #find the FASTA files in each directory
+    control_files = sorted(controls_dir.rglob("*.fa"))
+    experimental_files = sorted(experimental_dir.rglob("*.fa"))
     files = control_files + experimental_files
 
-    #filter files based on sequence length
+    #keep the datasets with one of the requested lengths
     datasets = []
 
     for path in files:
-
         sequence = read_sequence(path)
-
         if len(sequence) in args.sizes:
-
             metadata = get_metadata(path, sequence)
             datasets.append((path, metadata))
 
@@ -276,14 +233,9 @@ def main():
     if not datasets:
         raise FileNotFoundError("No matching FASTA files found")
 
+    #count the total runs so we can show progress
     results = []
-
-    total = (
-        len(datasets) *
-        len(args.algorithms) *
-        args.trials
-    )
-
+    total = len(datasets) * len(args.algorithms) * args.trials
     count = 0
 
     print("Number of datasets:", len(datasets))
@@ -291,11 +243,8 @@ def main():
 
     #run each algorithm on each dataset
     for path, metadata in datasets:
-
         for algorithm in args.algorithms:
-
             for trial in range(1, args.trials + 1):
-
                 count += 1
 
                 print(
@@ -306,24 +255,14 @@ def main():
                 )
 
                 #skip very large inputs for the naive algorithm
-                if (
-                    algorithm == "naive" and
-                    metadata["Length"] > args.naive_max
-                ):
-
+                if algorithm == "naive" and metadata["Length"] > args.naive_max:
                     result = {
                         "Algorithm": algorithm,
                         "Status": "skipped"
                     }
 
                 else:
-
-                    #run the experiment
-                    result = run_experiment(
-                        path,
-                        algorithm,
-                        args.timeout
-                    )
+                    result = run_experiment(path, algorithm, args.timeout)
 
                 #store the metadata and experiment results
                 result = {**metadata, **result}
@@ -337,19 +276,8 @@ def main():
                 print("Status:", result["Status"])
 
                 if result["Status"] == "success":
-
-                    print(
-                        "Runtime:",
-                        round(result["Runtime"], 4),
-                        "seconds"
-                    )
-
-                    print(
-                        "Peak Memory:",
-                        round(result["Peak_Memory_MB"], 2),
-                        "MB"
-                    )
-
+                    print("Runtime:", round(result["Runtime"], 4), "seconds")
+                    print("Peak Memory:", round(result["Peak_Memory_MB"], 2), "MB")
                     print("Correct:", result["Correct"])
 
                 print()

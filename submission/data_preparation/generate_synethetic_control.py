@@ -3,8 +3,6 @@ Truest control
 Creates a randomized uniform ATGC sequence (control 1)
 with parameters for length and seed, and writes it to a FASTA file.
 
-
-
 how to use
 python Datasets/Controls/generate_synethetic_control.py
 
