@@ -93,9 +93,12 @@ We used the CSVs in `results/` for the synthetic benchmarks and `results/real/` 
 2. For the 4 Mb performance tables, filter `benchmark_summary.csv` to 4,000,000 bases and keep the values by repeat class and algorithm. Use `slowdown_summary.csv` for the runtime ratios relative to the synthetic random controls.
 3. For the 4 Mb LCP and BWT table, filter `metrics_summary.csv` to 4,000,000 bases. Average the per-input mean LCP, maximum LCP, BWT run count, and runs per base within each class.
 
+## Generating the plots
+1. run in terminal: python3 generate_report_plots.py
+
 ## AI usage
 
-We used LLMs to extract and organize raw benchmark results into tables and to help create and format the Excel worksheets and charts. We also used it to help write and revise the Bash benchmark runners and the `reporting\summarize_results.py` script that creates the summary CSVs. Finally, We used AI to help write and review the benchmark code `benchmark_real.py` and `benchmark.py`, including the parts that load the synthetic and CHM13 datasets, pass each sequence to the selected suffix-array algorithm, and record runtime, peak memory, and correctness.
+We used LLMs to extract and organize raw benchmark results into tables and to help create and format the Excel worksheets and charts. We also used it to help write and revise the Bash benchmark runners and the `reporting\summarize_results.py` script that creates the summary CSVs, as well as `generate_report_plots.py`. Finally, We used AI to help write and review the benchmark code `benchmark_real.py` and `benchmark.py`, including the parts that load the synthetic and CHM13 datasets, pass each sequence to the selected suffix-array algorithm, and record runtime, peak memory, and correctness. 
 
 ## Where to find the code
 

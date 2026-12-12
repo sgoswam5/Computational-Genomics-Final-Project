@@ -82,7 +82,7 @@ The saved charts are in the [synthetic workbook](results/benchmark_results_chart
 
 ## AI usage
 
-We used OpenAI Codex to extract and organize raw benchmark results into tables and to help create and format the Excel worksheets and charts. We also used it to help write and revise the Bash benchmark runners and the Python script that creates the summary CSVs. It assisted with code-comment edits and suggested wording for parts of the report.
+We used OpenAI Codex to extract and organize raw benchmark results into tables and to help create and format the Excel worksheets and charts. We also used it to help write and revise the Bash benchmark runners and the Python scripts that create the summary CSVs and plots. It assisted with code-comment edits and suggested wording for parts of the report.
 
 ## Where to find the code
 
