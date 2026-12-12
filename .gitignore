@@ -1,10 +1,9 @@
-# Ignore all genomic data and metric outputs
+# Ignore generated genomic data
 data/
 *.fa
 *.fa.gz
 *.bed
 *.bam
-*.csv
 
 # Cached source files for Datasets/Real/build_report_data.py
 Datasets/Real/downloads/
